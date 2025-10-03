@@ -1,0 +1,19 @@
+# VS cache
+.vs/
+
+# Build results
+x64/
+[Oo]bj/
+[Bb]in/
+Debug/
+Release/
+
+# User-specific
+*.user
+*.VC.db
+*.opendb
+
+# Others
+*.log
+*.tlog
+*.vcxproj*
