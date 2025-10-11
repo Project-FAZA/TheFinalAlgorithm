@@ -4,17 +4,17 @@
 
 int main(int argc, char* argv[])
 {
-    Game* game = new Game();
+	Game* game = new Game();
 
-    while (game->running)
-    {
-        game->Update();
-        game->Render();
+	while (game->running)
+	{
+		game->Update();
+		game->Render();
 
-        SDL_Delay(16);
-    }
+		SDL_Delay(16);
+	}
 
-    delete game;
+	delete game;
 
-    return 0;
+	return 0;
 }

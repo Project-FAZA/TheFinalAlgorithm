@@ -1,47 +1,69 @@
 #include "Game.h"
+#include "../States/MenuState.h"
 
-Game::Game()
+//int TestAudio()
+//{
+//    m_pMixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+//    m_pMusicTrack = MIX_CreateTrack(m_pMixer);
+//    m_pSoundTrack = MIX_CreateTrack(m_pMixer);
+//}
+
+Game::Game() : GameObject(nullptr)
 {
-    running = 1;
+	running = 1;
+	currentState = new MenuState(this);
 
-    if (!SDL_Init(SDL_INIT_VIDEO))
-    {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't initialize SDL: %s", SDL_GetError());
-        exit(1);
-    }
+	if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
+	{
+		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't initialize SDL: %s", SDL_GetError());
+		exit(1);
+	}
 
-    if (!SDL_CreateWindowAndRenderer("Hello SDL", 720, 720, SDL_WINDOW_RESIZABLE, &window, &renderer))
-    {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't create window and renderer: %s", SDL_GetError());
-        exit(1);
-    }
+	if (!MIX_Init())
+	{
+		SDL_Log("MIX_Init failed: %s", SDL_GetError());
+	}
 
-    SDL_SetRenderVSync(renderer, 1);
+	if (!SDL_CreateWindowAndRenderer("Hello SDL", 720, 720, SDL_WINDOW_RESIZABLE, &window, &renderer))
+	{
+		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't create window and renderer: %s", SDL_GetError());
+		exit(1);
+	}
+
+	SDL_SetRenderVSync(renderer, 1);
+
+	SDL_Log("[START] Game has been started.");
 }
 
 Game::~Game()
 {
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
-    SDL_Quit();
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+
+	delete currentState;
+	SDL_Quit();
 }
 
 void Game::Update()
 {
-    SDL_Event event;
-    while (SDL_PollEvent(&event))
-    {
-        if (event.type == SDL_EVENT_QUIT)
-        {
-            running = false;
-        }
-    }
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		if (event.type == SDL_EVENT_QUIT)
+		{
+			running = false;
+		}
+
+		currentState->HandleInput(event);
+	}
+
+	currentState->Update();
 }
 
 void Game::Render()
 {
-    SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
-    SDL_RenderClear(renderer);
+	SDL_SetRenderDrawColor(renderer, 0, 255, 100, 255);
+	SDL_RenderClear(renderer);
 
-    SDL_RenderPresent(renderer);
+	SDL_RenderPresent(renderer);
 }
