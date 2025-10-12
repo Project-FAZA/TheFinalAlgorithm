@@ -3,6 +3,7 @@
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_ttf.h>
 
 void MenuState::HandleInput(SDL_Event e)
 {
@@ -33,11 +34,67 @@ void MenuState::Update()
 {
 }
 
+void DrawText(SDL_Renderer* renderer, TTF_Font* font, const char* text,
+	SDL_Color color, float x, float y, bool center = false)
+{
+	if (!renderer || !font || !text) return;
+
+	SDL_Surface* surface = TTF_RenderText_Solid(font, text, 0, color);
+	if (!surface)
+	{
+		SDL_Log("[ERR] Failed to render text surface: %s", SDL_GetError());
+		return;
+	}
+
+	SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+	if (!texture)
+	{
+		SDL_Log("[ERR] Failed to create texture from surface: %s", SDL_GetError());
+		SDL_DestroySurface(surface);
+		return;
+	}
+
+	float w, h;
+	SDL_GetTextureSize(texture, &w, &h);
+
+	SDL_FRect dst;
+	if (center)
+		dst = { x - w / 2.0f, y - h / 2.0f, w, h };
+	else
+		dst = { x, y, w, h };
+
+	SDL_RenderTexture(renderer, texture, nullptr, &dst);
+
+	SDL_DestroySurface(surface);
+	SDL_DestroyTexture(texture);
+}
+
 void MenuState::Render()
 {
-	for (int i = 0; i < opts.size(); i++)
+	/*for (int i = 0; i < opts.size(); i++)
 	{
 		SDL_Log("%s%s", (selected == i) ? "> " : "", opts[i].c_str());
 	}
-	system("cls");
+	system("cls");*/
+
+	static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 48);
+
+	if (!font)
+	{
+		SDL_Log("[ERR] Font not found");
+	}
+
+	static SDL_Color white = { 255, 255, 255, 255 };
+	static SDL_Color green = { 0, 255, 0, 255 };
+
+	// DrawText(renderer, font, "Test", white, 100, 100);
+
+	int spacing = 100;
+	float totalHeight = opts.size() * spacing;
+	float startY = (720 / 2) - (totalHeight / 2);
+
+	for (int i = 0; i < opts.size(); i++)
+	{
+		DrawText(renderer, font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
+	}
 }

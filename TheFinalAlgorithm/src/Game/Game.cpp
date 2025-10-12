@@ -11,7 +11,6 @@
 Game::Game() : GameObject(nullptr)
 {
 	running = 1;
-	currentState = new MenuState(this);
 
 	if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
 	{
@@ -24,7 +23,12 @@ Game::Game() : GameObject(nullptr)
 		SDL_Log("MIX_Init failed: %s", SDL_GetError());
 	}
 
-	if (!SDL_CreateWindowAndRenderer("Hello SDL", 720, 720, SDL_WINDOW_RESIZABLE, &window, &renderer))
+	if (!TTF_Init())
+	{
+		SDL_Log("Couldn't initialize SDL_ttf: %s\n", SDL_GetError());
+	}
+
+	if (!SDL_CreateWindowAndRenderer("Hello SDL", 720, 720, 0, &window, &renderer))
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't create window and renderer: %s", SDL_GetError());
 		exit(1);
@@ -33,6 +37,8 @@ Game::Game() : GameObject(nullptr)
 	SDL_SetRenderVSync(renderer, 1);
 
 	SDL_Log("[START] Game has been started.");
+
+	currentState = new MenuState(this, renderer);
 }
 
 Game::~Game()
@@ -62,7 +68,7 @@ void Game::Update()
 
 void Game::Render()
 {
-	SDL_SetRenderDrawColor(renderer, 0, 255, 100, 255);
+	SDL_SetRenderDrawColor(renderer, 3, 0, 15, 255);
 	SDL_RenderClear(renderer);
 
 	currentState->Render();

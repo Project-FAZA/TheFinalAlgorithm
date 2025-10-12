@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../GameObject/GameObject.h"
+#include <SDL3/SDL.h>
 #include <string>
 #include <vector>
 
@@ -12,7 +13,7 @@ private:
 	std::vector<std::string> opts = { "Play", "Settings", "Quit" };
 
 public:
-	MenuState(GameObject* p) : GameObject(p) {}
+	MenuState(GameObject* p, SDL_Renderer* renderer) : GameObject(p, renderer) {}
 
 	void HandleInput(SDL_Event e);
 	void Update();
