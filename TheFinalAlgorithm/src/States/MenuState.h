@@ -2,13 +2,14 @@
 
 #include "../GameObject/GameObject.h"
 #include <string>
+#include <vector>
 
 
 class MenuState : public GameObject
 {
 private:
 	int selected = 0;
-	std::string opts[3] = { "Play", "Settings", "Quit" };
+	std::vector<std::string> opts = { "Play", "Settings", "Quit" };
 
 public:
 	MenuState(GameObject* p) : GameObject(p) {}

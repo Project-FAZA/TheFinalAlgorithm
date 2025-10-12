@@ -13,14 +13,17 @@ void MenuState::HandleInput(SDL_Event e)
 		{
 		case SDL_SCANCODE_UP:
 			SDL_Log("Up arrow pressed!\n");
+			selected = (selected - 1 + opts.size()) % opts.size();
 			break;
 
 		case SDL_SCANCODE_DOWN:
-			std::cout << "Down arrow pressed!\n";
+			SDL_Log("Down arrow pressed!\n");
+			selected = (selected + 1) % opts.size();
 			break;
 
 		case SDL_SCANCODE_ESCAPE:
-			std::cout << "Escape pressed!\n";
+			SDL_Log("Escape pressed!\n");
+			SDL_Log("Current Selected: %s", opts[selected].c_str());
 			break;
 		}
 	}
@@ -32,4 +35,9 @@ void MenuState::Update()
 
 void MenuState::Render()
 {
+	for (int i = 0; i < opts.size(); i++)
+	{
+		SDL_Log("%s%s", (selected == i) ? "> " : "", opts[i].c_str());
+	}
+	system("cls");
 }

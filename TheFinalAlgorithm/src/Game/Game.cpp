@@ -65,5 +65,7 @@ void Game::Render()
 	SDL_SetRenderDrawColor(renderer, 0, 255, 100, 255);
 	SDL_RenderClear(renderer);
 
+	currentState->Render();
+
 	SDL_RenderPresent(renderer);
 }
