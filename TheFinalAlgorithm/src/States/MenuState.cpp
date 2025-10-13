@@ -1,11 +1,12 @@
 #include "MenuState.h"
+#include "../Game/Game.h"
 #include <iostream>
 #include <SDL3/SDL_keycode.h>
-#include <SDL3/SDL_events.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_ttf.h>
+#include "../Entities/Entity.h"
 
-void MenuState::HandleInput(SDL_Event e)
+void MenuState::HandleInput(SDL_Event& e)
 {
 	if (e.type == SDL_EVENT_KEY_DOWN)
 	{
@@ -95,6 +96,6 @@ void MenuState::Render()
 
 	for (int i = 0; i < opts.size(); i++)
 	{
-		DrawText(renderer, font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
+		DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
 	}
 }

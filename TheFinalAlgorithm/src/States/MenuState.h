@@ -1,21 +1,22 @@
 #pragma once
 
-#include "../GameObject/GameObject.h"
-#include <SDL3/SDL.h>
 #include <string>
 #include <vector>
 
+#include <SDL3/SDL_events.h>
+#include "./State.h"
 
-class MenuState : public GameObject
+
+class MenuState : public State
 {
 private:
 	int selected = 0;
 	std::vector<std::string> opts = { "Play", "Settings", "Quit" };
 
 public:
-	MenuState(GameObject* p, SDL_Renderer* renderer) : GameObject(p, renderer) {}
+	MenuState(Game* g) : State(g) {}
 
-	void HandleInput(SDL_Event e);
+	void HandleInput(SDL_Event& e);
 	void Update();
 	void Render();
 };
