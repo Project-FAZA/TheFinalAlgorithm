@@ -1,4 +1,5 @@
 #pragma once
+#include <SDL3/SDL_events.h>
 
 class Game;
 class State

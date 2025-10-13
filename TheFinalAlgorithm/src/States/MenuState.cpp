@@ -1,4 +1,5 @@
 #include "MenuState.h"
+#include "PlayState.h"
 #include "../Game/Game.h"
 #include <iostream>
 #include <SDL3/SDL_keycode.h>
@@ -26,6 +27,13 @@ void MenuState::HandleInput(SDL_Event& e)
 		case SDL_SCANCODE_ESCAPE:
 			SDL_Log("Escape pressed!\n");
 			SDL_Log("Current Selected: %s", opts[selected].c_str());
+			break;
+
+		case SDL_SCANCODE_RETURN:
+			if (selected == 0)
+			{
+				this->game->ChangeState(new PlayState(this->game));
+			}
 			break;
 		}
 	}

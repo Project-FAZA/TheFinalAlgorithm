@@ -23,4 +23,9 @@ public:
 	void Render();
 
 	SDL_Renderer* GetRenderer() { return renderer; }
+	void ChangeState(State* s)
+	{
+		if (currentState) delete currentState;
+		currentState = s;
+	}
 };
