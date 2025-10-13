@@ -41,6 +41,23 @@ void MenuState::HandleInput(SDL_Event& e)
 
 void MenuState::Update()
 {
+
+	int spacing = 100;
+	float totalHeight = opts.size() * spacing;
+	float startY = (720 / 2) - (totalHeight / 2);
+
+	int selectorTargetY = startY + selected * spacing;
+
+	static bool initialized = false;
+	if (!initialized)
+	{
+		selectorY = selectorTargetY;
+		initialized = true;
+	}
+
+	// Smooth animation of selector Y position
+	float lerpFactor = 0.3f; // smaller = smoother
+	selectorY += (selectorTargetY - selectorY) * lerpFactor;
 }
 
 void DrawText(SDL_Renderer* renderer, TTF_Font* font, const char* text,
@@ -102,6 +119,7 @@ void MenuState::Render()
 	float totalHeight = opts.size() * spacing;
 	float startY = (720 / 2) - (totalHeight / 2);
 
+	DrawText(this->game->GetRenderer(), font, ">", green, 720 / 2 - 275, selectorY, false);
 	for (int i = 0; i < opts.size(); i++)
 	{
 		DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
