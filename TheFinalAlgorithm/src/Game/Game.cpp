@@ -8,7 +8,7 @@
 //    m_pSoundTrack = MIX_CreateTrack(m_pMixer);
 //}
 
-Game::Game() : GameObject(nullptr)
+Game::Game()
 {
 	running = 1;
 
@@ -38,7 +38,7 @@ Game::Game() : GameObject(nullptr)
 
 	SDL_Log("[START] Game has been started.");
 
-	currentState = new MenuState(this, renderer);
+	currentState = new MenuState(this);
 }
 
 Game::~Game()

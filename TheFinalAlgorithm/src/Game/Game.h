@@ -4,14 +4,14 @@
 #include <SDL3/SDL_mixer.h>
 #include <SDL3/SDL_ttf.h>
 
-#include "../GameObject/GameObject.h"
+#include "../States/State.h"
 
-class Game : public GameObject
+class Game
 {
 private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
-	GameObject* currentState;
+	State* currentState;
 
 public:
 	bool running;
@@ -21,4 +21,6 @@ public:
 
 	void Update();
 	void Render();
+
+	SDL_Renderer* GetRenderer() { return renderer; }
 };
