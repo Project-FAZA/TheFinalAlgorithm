@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "../States/MenuState.h"
+#include "../Globals.h"
 
 //int TestAudio()
 //{
@@ -28,7 +29,7 @@ Game::Game()
 		SDL_Log("Couldn't initialize SDL_ttf: %s\n", SDL_GetError());
 	}
 
-	if (!SDL_CreateWindowAndRenderer("Hello SDL", 720, 720, 0, &window, &renderer))
+	if (!SDL_CreateWindowAndRenderer("Hello SDL", SCREEN_WIDTH, SCREEN_HEIGHT, 0, &window, &renderer))
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't create window and renderer: %s", SDL_GetError());
 		exit(1);

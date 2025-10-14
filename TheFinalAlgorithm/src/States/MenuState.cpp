@@ -41,11 +41,6 @@ void MenuState::HandleInput(SDL_Event& e)
 
 void MenuState::Update()
 {
-
-	int spacing = 100;
-	float totalHeight = opts.size() * spacing;
-	float startY = (720 / 2) - (totalHeight / 2);
-
 	int selectorTargetY = startY + selected * spacing;
 
 	static bool initialized = false;
@@ -97,13 +92,7 @@ void DrawText(SDL_Renderer* renderer, TTF_Font* font, const char* text,
 
 void MenuState::Render()
 {
-	/*for (int i = 0; i < opts.size(); i++)
-	{
-		SDL_Log("%s%s", (selected == i) ? "> " : "", opts[i].c_str());
-	}
-	system("cls");*/
-
-	static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 48);
+	static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 40);
 
 	if (!font)
 	{
@@ -113,13 +102,7 @@ void MenuState::Render()
 	static SDL_Color white = { 255, 255, 255, 255 };
 	static SDL_Color green = { 0, 255, 0, 255 };
 
-	// DrawText(renderer, font, "Test", white, 100, 100);
-
-	int spacing = 100;
-	float totalHeight = opts.size() * spacing;
-	float startY = (720 / 2) - (totalHeight / 2);
-
-	DrawText(this->game->GetRenderer(), font, ">", green, 720 / 2 - 275, selectorY, false);
+	DrawText(this->game->GetRenderer(), font, ">", green, SCREEN_HEIGHT / 2 - 275, selectorY, false);
 	for (int i = 0; i < opts.size(); i++)
 	{
 		DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
