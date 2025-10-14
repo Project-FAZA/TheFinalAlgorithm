@@ -9,9 +9,9 @@ class PlayState : public State
 {
 private:
 	int offset = 150;
-	int cellSize = 32;
+	int cellSize = 40;
 	int gridCols = SCREEN_WIDTH / cellSize;
-	int gridRows = 15;
+	int gridRows = 12;
 public:
 	PlayState(Game* g) : State(g) {}
 
