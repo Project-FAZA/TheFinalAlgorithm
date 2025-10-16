@@ -12,10 +12,10 @@ class MenuState : public State
 {
 private:
 	int selected = 0;
-	std::vector<std::string> opts = { "Play", "Settings", "Quit" };
+	std::vector<std::string> opts = { "Play", "Settings","Credits", "Quit" };
 	int selectorY = 0;
 
-	int spacing = 75;
+	int spacing = 100;
 	float totalHeight = opts.size() * spacing;
 	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2);
 

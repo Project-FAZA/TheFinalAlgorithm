@@ -9,6 +9,7 @@ void PlayState::HandleInput(SDL_Event& e)
 
 void PlayState::Update()
 {
+	t->Update();
 }
 
 void DrawSquare(SDL_Renderer* r, int x1, int y1, int x2, int y2, SDL_Color c);
@@ -57,6 +58,7 @@ void PlayState::Render()
 		int screenY = offset + y * cellSize;
 		SDL_RenderLine(renderer, 0, screenY, SCREEN_WIDTH, screenY);
 	}
+	t->Render();
 }
 
 void DrawSquare(SDL_Renderer* r, int x1, int y1, int x2, int y2, SDL_Color c)

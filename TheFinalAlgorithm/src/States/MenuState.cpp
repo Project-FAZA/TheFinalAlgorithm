@@ -34,6 +34,10 @@ void MenuState::HandleInput(SDL_Event& e)
 			{
 				this->game->ChangeState(new PlayState(this->game));
 			}
+			else if(selected == 3){
+				this->game->running = false;
+
+			}
 			break;
 		}
 	}
