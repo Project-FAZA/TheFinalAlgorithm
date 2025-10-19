@@ -22,7 +22,7 @@ private:
 public:
 	MenuState(Game* g) : State(g) {}
 
-	void HandleInput(SDL_Event& e);
-	void Update();
-	void Render();
+	void HandleInput(SDL_Event& e) override;
+	void Update() override;
+	void Render() override;
 };

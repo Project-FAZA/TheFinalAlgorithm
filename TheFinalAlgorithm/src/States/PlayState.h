@@ -4,6 +4,7 @@
 #include <SDL3/SDL_events.h>
 #include "../Globals.h"
 #include "../Entities/Tower.h"
+#include "../Entities/Grid.h"
 
 class PlayState : public State
 {
@@ -12,11 +13,12 @@ private:
 	float cellSize = 50;
 	int gridCols = 15;
 	int gridRows = 10;
-	Tower* t;
+	Grid* gridEntity;
 public:
 	PlayState(Game* g);
+	~PlayState();
 
-	void HandleInput(SDL_Event& e);
-	void Update();
-	void Render();
+	void HandleInput(SDL_Event& e) override;
+	void Update() override;
+	void Render() override;
 };
