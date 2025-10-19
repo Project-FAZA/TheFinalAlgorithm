@@ -1,6 +1,6 @@
 #include "Entity.h"
 
-Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, float y, int w, int h)
+Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, float y, float w, float h)
 	: renderer(renderer),
 	texture(nullptr),
 	x(x),
@@ -9,6 +9,8 @@ Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, fl
 	height(0),
 	active(true)
 {
+	if (imagePath.empty()) return;
+
 	// Load image as surface
 	SDL_Surface* surface = SDL_LoadBMP(imagePath.c_str());
 	if (!surface)
