@@ -13,7 +13,7 @@ class MenuState : public State
 private:
 	int selected = 0;
 	std::vector<std::string> opts = { "Play", "Settings","Credits", "Quit" };
-	int selectorY = 0;
+	float selectorY = 0;
 
 	int spacing = 100;
 	float totalHeight = opts.size() * spacing;

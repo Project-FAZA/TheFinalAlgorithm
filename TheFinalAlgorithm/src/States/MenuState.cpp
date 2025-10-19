@@ -34,7 +34,8 @@ void MenuState::HandleInput(SDL_Event& e)
 			{
 				this->game->ChangeState(new PlayState(this->game));
 			}
-			else if(selected == 3){
+			else if (selected == 3)
+			{
 				this->game->running = false;
 
 			}
@@ -45,9 +46,10 @@ void MenuState::HandleInput(SDL_Event& e)
 
 void MenuState::Update()
 {
-	int selectorTargetY = startY + selected * spacing;
+	float selectorTargetY = startY + selected * spacing;
 
 	static bool initialized = false;
+
 	if (!initialized)
 	{
 		selectorY = selectorTargetY;
@@ -106,7 +108,7 @@ void MenuState::Render()
 	static SDL_Color white = { 255, 255, 255, 255 };
 	static SDL_Color green = { 0, 255, 0, 255 };
 
-	DrawText(this->game->GetRenderer(), font, ">", green, SCREEN_HEIGHT / 2 - 275, selectorY, false);
+	DrawText(this->game->GetRenderer(), font, ">", green, SCREEN_HEIGHT / 2.0 - 275.0, selectorY, false);
 	for (int i = 0; i < opts.size(); i++)
 	{
 		DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);

@@ -8,9 +8,9 @@
 class PlayState : public State
 {
 private:
-	int offset = 150;
-	int cellSize = 50;
-	int gridCols = SCREEN_WIDTH / cellSize;
+	float offset = 150;
+	float cellSize = 50;
+	int gridCols = 15;
 	int gridRows = 10;
 	Tower* t;
 public:
