@@ -3,6 +3,11 @@
 #include <SDL3/SDL.h>
 #include <iostream>
 
+PlayState::PlayState(Game* g) : State(g)
+{
+	t = new Tower(g->GetRenderer(), 2, 3);
+}
+
 void PlayState::HandleInput(SDL_Event& e)
 {
 }
