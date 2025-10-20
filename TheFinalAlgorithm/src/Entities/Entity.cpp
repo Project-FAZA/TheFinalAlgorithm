@@ -71,7 +71,7 @@ void Entity::SetActive(bool state)
 
 SDL_FRect Entity::GetRect() const
 {
-	return SDL_FRect{ x, y, static_cast<float>(width), static_cast<float>(height) };
+	return SDL_FRect{ x, y, width, height };
 }
 
 void Entity::SetTexture(SDL_Texture* newTexture)

@@ -9,7 +9,7 @@ protected:
 	SDL_Renderer* renderer;   // renderer reference
 	SDL_Texture* texture;     // sprite texture
 	float x, y;               // position
-	int width, height;        // size
+	float width, height;        // size
 	bool active;              // if entity is alive / visible
 
 public:
