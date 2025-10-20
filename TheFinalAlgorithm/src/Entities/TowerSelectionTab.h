@@ -1,8 +1,11 @@
 #pragma once
+
+#include <iostream>
 #include "../Globals.h"
 #include "../Managers/UIManager.h"
 #include "Entity.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_ttf.h>
 
 class TowerSelectionTab : public Entity
 {
@@ -41,6 +44,12 @@ public:
 				}
 			}
 		}
+		else if (e.type == SDL_EVENT_KEY_DOWN)
+		{
+			int i = e.key.scancode - 30; // SDL_SCANCODE_1 = 30
+
+			if (i >= 0 && i < tabCount) *selectedTab = i;
+		}
 	}
 
 	void Update() override
@@ -50,6 +59,7 @@ public:
 
 	void Render() override
 	{
+		static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 15);
 		// Draw each tab
 		for (int i = 0; i < tabCount; i++)
 		{
@@ -66,6 +76,9 @@ public:
 
 			SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 			SDL_RenderRect(renderer, &rect);
+
+			SDL_Color c = { 255, 255, 255, 255 };
+			UIManager::DrawText(renderer, font, std::to_string(i + 1).c_str(), c, tx + tabSize - 20, ty + tabSize - 20);
 		}
 	}
 };
