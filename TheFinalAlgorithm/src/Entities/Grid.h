@@ -1,6 +1,7 @@
 #pragma once
 #include "../Globals.h"
 #include <SDL3/SDL_events.h>
+#include "../Managers/UIManager.h"
 #include "Entity.h"
 #include "Tower.h"
 
@@ -9,6 +10,9 @@ class Grid : public Entity
 private:
 	Tower* grid[GRID_ROWS][GRID_COLS];
 	float cellSize = 50.0f;
+
+	int ghostCx = -1;
+	int ghostCy = -1;
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y)
@@ -37,11 +41,11 @@ public:
 	// Converts pixel position to grid cell coordinates
 	void PixelsToCoord(float px, float py, int* cx, int* cy) const
 	{
-		if (!cx || !cy) return;
+		if (!cx || !cy || px < x || py < y) return;
 
 		// Adjust for grid offset (x, y)
-		*cx = static_cast<int>((px - x) / cellSize);
-		*cy = static_cast<int>((py - y) / cellSize);
+		*cx = (int)((px - x) / cellSize);
+		*cy = (int)((py - y) / cellSize);
 	}
 
 	Tower* GetElement(int cx, int cy) const
@@ -52,12 +56,21 @@ public:
 		return grid[cy][cx];
 	}
 
+	void Centralize()
+	{
+		float width = cellSize * GRID_COLS;
+		float height = cellSize * GRID_ROWS;
+
+		x = (SCREEN_WIDTH - width) / 2;
+		y = (SCREEN_HEIGHT - height) / 2;
+	}
+
 	void HandleInput(SDL_Event& e) override
 	{
-		if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT)
+		if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
 		{
-			int cx = 0;
-			int cy = 0;
+			int cx = -1;
+			int cy = -1;
 
 			PixelsToCoord(e.button.x, e.button.y, &cx, &cy);
 
@@ -65,21 +78,42 @@ public:
 			if (cx < 0 || cy < 0 || cx >= GRID_COLS || cy >= GRID_ROWS)
 				return;
 
-			// Place tower if cell is empty
-			if (grid[cy][cx] == nullptr)
+			if (e.button.button == SDL_BUTTON_LEFT)
 			{
-				grid[cy][cx] = new Tower(renderer,
-					x + cx * cellSize,
-					y + cy * cellSize,
-					cellSize,
-					cellSize);
+				// Place tower if cell is empty
+				if (grid[cy][cx] == nullptr)
+				{
+					grid[cy][cx] = new Tower(renderer,
+						x + cx * cellSize,
+						y + cy * cellSize,
+						cellSize,
+						cellSize);
 
-				SDL_Log("Placed tower at cell (%d, %d)", cx, cy);
+					SDL_Log("Placed tower at cell (%d, %d)", cx, cy);
+				}
+				else
+				{
+					SDL_Log("Cell (%d, %d) already occupied", cx, cy);
+				}
 			}
-			else
+			else if (e.button.button == SDL_BUTTON_RIGHT)
 			{
-				SDL_Log("Cell (%d, %d) already occupied", cx, cy);
+				if (grid[cy][cx] != nullptr)
+				{
+					delete grid[cy][cx];
+					grid[cy][cx] = nullptr;
+
+					SDL_Log("Deleted tower at cell (%d, %d)", cx, cy);
+				}
+				else
+				{
+					SDL_Log("Cell (%d, %d) already empty", cx, cy);
+				}
 			}
+		}
+		else if (e.type == SDL_EVENT_MOUSE_MOTION)
+		{
+			PixelsToCoord(e.button.x, e.button.y, &ghostCx, &ghostCy);
 		}
 	}
 
@@ -98,6 +132,17 @@ public:
 
 	void Render() override
 	{
+		if (ghostCx >= 0 && ghostCy >= 0 && ghostCx < GRID_COLS && ghostCy < GRID_ROWS)
+		{
+			static SDL_Color grey = { 200, 200, 200, 255 };
+
+			UIManager::DrawSquare(renderer,
+				x + ghostCx * cellSize,
+				y + ghostCy * cellSize,
+				x + ghostCx * cellSize + cellSize,
+				y + ghostCy * cellSize + cellSize, grey);
+		}
+
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
 			for (int j = 0; j < GRID_COLS; j++)

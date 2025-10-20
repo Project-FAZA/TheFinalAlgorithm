@@ -15,8 +15,8 @@ private:
 	std::vector<std::string> opts = { "Play", "Settings","Credits", "Quit" };
 	float selectorY = 0;
 
-	int spacing = 100;
-	float totalHeight = opts.size() * spacing;
+	float spacing = 100;
+	float totalHeight = (float)opts.size() * spacing;
 	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2);
 
 public:

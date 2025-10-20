@@ -7,6 +7,7 @@
 PlayState::PlayState(Game* g) : State(g)
 {
 	gridEntity = new Grid(this->game->GetRenderer(), 100, 100);
+	gridEntity->Centralize();
 }
 
 PlayState::~PlayState()
