@@ -28,8 +28,8 @@ public:
 
 	float GetX() const { return x; }
 	float GetY() const { return y; }
-	int GetWidth() const { return width; }
-	int GetHeight() const { return height; }
+	float GetWidth() const { return width; }
+	float GetHeight() const { return height; }
 
 	SDL_FRect GetRect() const;
 	void SetTexture(SDL_Texture* newTexture);

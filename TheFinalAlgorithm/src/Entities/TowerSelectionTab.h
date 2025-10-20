@@ -9,13 +9,16 @@ class TowerSelectionTab : public Entity
 private:
 	int* selectedTab;
 	float tabSize = 64.0;
-	int tabCount = 3;
-	float spacing = 10.0;
+	int tabCount = 5;
+	float spacing = 2.0;
 
 public:
 	TowerSelectionTab(int* selectedTab, SDL_Renderer* renderer)
 		: Entity(renderer, "", 0, 0), selectedTab(selectedTab)
 	{
+		float totalWidth = tabCount * tabSize + (tabCount - 1) * spacing;
+
+		x = (SCREEN_WIDTH - totalWidth) / 2.0f;
 		y = SCREEN_HEIGHT - tabSize;
 	}
 
@@ -26,14 +29,10 @@ public:
 			float mx = e.button.x;
 			float my = e.button.y;
 
-			float totalWidth = tabCount * tabSize + (tabCount - 1) * spacing;
-			float startX = (SCREEN_WIDTH - totalWidth) / 2.0f; // center horizontally
-			float startY = y;                                 // from Entity
-
 			for (int i = 0; i < tabCount; i++)
 			{
-				float tx = startX + i * (tabSize + spacing);
-				float ty = startY;
+				float tx = x + i * (tabSize + spacing);
+				float ty = y;
 
 				if (mx >= tx && mx <= tx + tabSize &&
 					my >= ty && my <= ty + tabSize)
@@ -51,20 +50,11 @@ public:
 
 	void Render() override
 	{
-		float totalWidth = tabCount * tabSize + (tabCount - 1) * spacing;
-		float startX = (SCREEN_WIDTH - totalWidth) / 2.0f;
-		float startY = y;
-
-		//// Optional background bar
-		//SDL_SetRenderDrawColor(renderer, 40, 40, 40, 255);
-		//SDL_FRect bar = { 0, startY - 8, (float)SCREEN_WIDTH, tabSize + 16 };
-		//SDL_RenderFillRect(renderer, &bar);
-
 		// Draw each tab
 		for (int i = 0; i < tabCount; i++)
 		{
-			float tx = startX + i * (tabSize + spacing);
-			float ty = startY;
+			float tx = x + i * (tabSize + spacing);
+			float ty = y;
 
 			if (*selectedTab == i)
 				SDL_SetRenderDrawColor(renderer, 200, 100, 100, 255); // selected
