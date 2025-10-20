@@ -5,6 +5,7 @@
 #include "../Globals.h"
 #include "../Entities/Tower.h"
 #include "../Entities/Grid.h"
+#include "../Entities/TowerSelectionTab.h"
 
 class PlayState : public State
 {
@@ -14,6 +15,8 @@ private:
 	int gridCols = 15;
 	int gridRows = 10;
 	Grid* gridEntity;
+	TowerSelectionTab* tst;
+	int selectedTab;
 public:
 	PlayState(Game* g);
 	~PlayState();
