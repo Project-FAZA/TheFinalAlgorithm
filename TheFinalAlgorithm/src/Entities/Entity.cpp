@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include <SDL3/SDL_image.h>
 
 Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, float y, float w, float h)
 	: renderer(renderer),
@@ -12,7 +13,7 @@ Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, fl
 	if (imagePath.empty()) return;
 
 	// Load image as surface
-	SDL_Surface* surface = SDL_LoadBMP(imagePath.c_str());
+	SDL_Surface* surface = IMG_Load(imagePath.c_str());
 	if (!surface)
 	{
 		SDL_Log("[ERR] Failed to load image: %s", SDL_GetError());
