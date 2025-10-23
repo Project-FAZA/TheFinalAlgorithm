@@ -22,7 +22,7 @@ public:
 
 	// Basic utilities
 	void SetPosition(float newX, float newY);
-	void SetSize(int w, int h);
+	void SetSize(float w, float h);
 	void SetActive(bool state);
 	bool IsActive() const { return active; }
 
