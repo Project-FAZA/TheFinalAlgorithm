@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "../States/MenuState.h"
 #include "../Globals.h"
+#include "../Managers/AssetsManager.h"
 
 //int TestAudio()
 //{
@@ -44,6 +45,8 @@ Game::Game()
 
 Game::~Game()
 {
+	AssetsManager::Clear();
+
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 

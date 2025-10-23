@@ -3,6 +3,7 @@
 #include <iostream>
 #include "../Globals.h"
 #include "../Managers/UIManager.h"
+#include "../Managers/AssetsManager.h"
 #include "Entity.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_ttf.h>
@@ -59,7 +60,7 @@ public:
 
 	void Render() override
 	{
-		static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 15);
+		static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 15);
 		// Draw each tab
 		for (int i = 0; i < tabCount; i++)
 		{
