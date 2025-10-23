@@ -2,6 +2,7 @@
 #include "../Globals.h"
 #include <SDL3/SDL_events.h>
 #include "../Managers/UIManager.h"
+#include "../Managers/AssetsManager.h"
 #include "Entity.h"
 #include "Tower.h"
 
@@ -16,7 +17,7 @@ private:
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y)
-		: Entity(renderer, "", x, y)
+		: Entity(renderer, "Background.bmp", x, y)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
@@ -25,6 +26,8 @@ public:
 				grid[i][j] = nullptr;
 			}
 		}
+
+		SetSize(cellSize * GRID_COLS, cellSize * GRID_ROWS);
 	}
 
 	~Grid()
@@ -132,6 +135,8 @@ public:
 
 	void Render() override
 	{
+		Entity::Render();
+
 		if (ghostCx >= 0 && ghostCy >= 0 && ghostCx < GRID_COLS && ghostCy < GRID_ROWS)
 		{
 			static SDL_Color grey = { 200, 200, 200, 255 };
@@ -152,7 +157,8 @@ public:
 			}
 		}
 
-		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255);
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 50);
 
 		// Draw vertical lines
 		for (int col = 0; col <= GRID_COLS; col++)
@@ -175,5 +181,6 @@ public:
 				x, screenY,
 				x + GRID_COLS * cellSize, screenY);
 		}
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
 	}
 };
