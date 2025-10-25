@@ -6,7 +6,7 @@
 
 PlayState::PlayState(Game* g) : State(g)
 {
-	gridEntity = new Grid(this->game->GetRenderer(), 100, 100);
+	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
 	gridEntity->Centralize();
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());

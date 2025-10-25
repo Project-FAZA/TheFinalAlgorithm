@@ -5,6 +5,7 @@
 #include "../Managers/AssetsManager.h"
 #include "Entity.h"
 #include "Tower.h"
+#include "Towers/BasicTower.h"
 
 class Grid : public Entity
 {
@@ -15,9 +16,11 @@ private:
 	int ghostCx = -1;
 	int ghostCy = -1;
 
+	int* selectedTab;
+
 public:
-	Grid(SDL_Renderer* renderer, float x, float y)
-		: Entity(renderer, "Background.bmp", x, y)
+	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
+		: Entity(renderer, "Background.bmp", x, y), selectedTab(sT)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
@@ -86,13 +89,25 @@ public:
 				// Place tower if cell is empty
 				if (grid[cy][cx] == nullptr)
 				{
-					grid[cy][cx] = new Tower(renderer,
-						x + cx * cellSize,
-						y + cy * cellSize,
-						cellSize,
-						cellSize);
+					if (*selectedTab == 1)
+					{
+						grid[cy][cx] = new BasicTower(renderer,
+							x + cx * cellSize,
+							y + cy * cellSize,
+							cellSize,
+							cellSize);
+						SDL_Log("Placed BASIC tower at cell (%d, %d)", cx, cy);
+					}
+					else
+					{
+						grid[cy][cx] = new Tower(renderer,
+							x + cx * cellSize,
+							y + cy * cellSize,
+							cellSize,
+							cellSize);
+						SDL_Log("Placed tower at cell (%d, %d)", cx, cy);
+					}
 
-					SDL_Log("Placed tower at cell (%d, %d)", cx, cy);
 				}
 				else
 				{
@@ -117,6 +132,15 @@ public:
 		else if (e.type == SDL_EVENT_MOUSE_MOTION)
 		{
 			PixelsToCoord(e.button.x, e.button.y, &ghostCx, &ghostCy);
+		}
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (grid[i][j])
+					grid[i][j]->HandleInput(e);
+			}
 		}
 	}
 
