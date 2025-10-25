@@ -1,7 +1,14 @@
 #pragma once
 #include "Entity.h"
 #include<iostream>
-using namespace std;
+
+enum TowerType
+{
+	NONE,
+	BASIC,
+	ADVANCED,
+	SNIPER
+};
 
 class Tower : public Entity
 {
@@ -13,6 +20,8 @@ public:
 
 	void Update() override
 	{
-		if (health == 0) cout << health;
+		if (health == 0) std::cout << health;
 	}
+
+	virtual TowerType GetType() const { return TowerType::NONE; }
 };
