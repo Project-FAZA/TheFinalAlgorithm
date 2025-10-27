@@ -6,11 +6,9 @@
 
 class BasicTower : public Tower
 {
-private:
-	Bullet* b;
-
 public:
-	BasicTower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0) : Tower(renderer, x, y, w, h)
+	BasicTower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0)
+		: Tower(renderer, x, y, w, h)
 	{
 	}
 
@@ -20,7 +18,6 @@ public:
 		{
 			if (e.key.scancode == SDL_SCANCODE_RETURN)
 			{
-				SDL_Log("Shot!!");
 				Shoot(0, 0);
 			}
 		}
@@ -30,14 +27,22 @@ public:
 	{
 		Tower::Render();
 
-		if (b && b->IsActive())
+		// Update all bullets and remove destroyed ones
+		for (size_t i = 0; i < bullets.size();)
 		{
+			Bullet* b = bullets[i];
 			b->Update();
-		}
-		else
-		{
-			delete b;
-			b = nullptr;
+
+			if (!b->IsActive())
+			{
+				delete b;
+				bullets[i] = bullets.back();
+				bullets.pop_back();
+			}
+			else
+			{
+				++i;
+			}
 		}
 	}
 
@@ -45,21 +50,26 @@ public:
 	{
 		Entity::Render();
 
-		if (b && b->IsActive())
+		// Render all active bullets
+		for (Bullet* b : bullets)
 		{
-			b->Render();
-		}
-		else
-		{
-			delete b;
-			b = nullptr;
+			if (b->IsActive())
+				b->Render();
 		}
 	}
 
 	void Shoot(float tx, float ty)
 	{
-		b = new Bullet(renderer, x, y, tx, ty, 500);
+		bullets.push_back(new Bullet(renderer, x, y, tx, ty, 500));
 	}
 
 	TowerType GetType() const override { return TowerType::BASIC; }
+
+	~BasicTower()
+	{
+		// Clean up remaining bullets
+		for (Bullet* b : bullets)
+			delete b;
+		bullets.clear();
+	}
 };
