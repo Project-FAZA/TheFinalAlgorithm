@@ -10,6 +10,8 @@
 //    m_pSoundTrack = MIX_CreateTrack(m_pMixer);
 //}
 
+float Game::fps = 0;
+
 Game::Game()
 {
 	running = 1;
@@ -75,6 +77,8 @@ void Game::Render()
 	SDL_SetRenderDrawColor(renderer, 3, 0, 15, 255);
 	SDL_RenderClear(renderer);
 
+	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+	SDL_RenderDebugText(renderer, 50, 50, std::to_string(fps).c_str());
 	currentState->Render();
 
 	SDL_RenderPresent(renderer);

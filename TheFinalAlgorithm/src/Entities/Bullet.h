@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <SDL3/SDL_render.h>
+#include "../Game/Game.h"
 #include "Entity.h"
 #include "../Globals.h"
 
@@ -30,10 +31,10 @@ public:
 
 	void Update() override
 	{
-		SDL_Log("BULLET RUNNING, AT %f %f", x, y);
+		// SDL_Log("BULLET RUNNING, AT %f %f", x, y);
 
-		x += dx * speed / 60.0f;
-		y += dy * speed / 60.0f;
+		x += dx * speed / Game::fps;
+		y += dy * speed / Game::fps;
 
 		if (x < 0 || x > SCREEN_WIDTH || y < 0 || y > SCREEN_HEIGHT)
 			active = false;
