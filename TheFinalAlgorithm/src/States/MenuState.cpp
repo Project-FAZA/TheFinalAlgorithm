@@ -1,7 +1,7 @@
 #include "MenuState.h"
 #include "PlayState.h"
-#include "SettingsState.h"
 #include "../Game/Game.h"
+#include "SettingsState.h"
 #include <iostream>
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL.h>
