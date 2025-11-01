@@ -4,6 +4,7 @@
 #include "../Managers/UIManager.h"
 #include "../Managers/AssetsManager.h"
 #include "Entity.h"
+#include "Bullet.h"
 #include "Tower.h"
 #include "Towers/BasicTower.h"
 
@@ -17,6 +18,8 @@ private:
 	int ghostCy = -1;
 
 	int* selectedTab;
+
+	int baseHealth = 100;
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
@@ -71,6 +74,26 @@ public:
 		y = (SCREEN_HEIGHT - height) / 2;
 	}
 
+	bool IsBase(int i, int j) const
+	{
+		int right = GRID_COLS - 1;
+		int thick = 2;
+		int arm = 2;
+
+		if (j >= right - thick + 1)
+			return true;
+
+		if (i < arm && j >= right - thick - 1)
+			return true;
+
+		if (i >= GRID_ROWS - arm && j >= right - thick - 1)
+			return true;
+
+		return false;
+	}
+
+	void ReduceHealth(int d) { baseHealth -= d; }
+
 	void HandleInput(SDL_Event& e) override
 	{
 		if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
@@ -80,9 +103,16 @@ public:
 
 			PixelsToCoord(e.button.x, e.button.y, &cx, &cy);
 
+
 			// Check bounds
 			if (cx < 0 || cy < 0 || cx >= GRID_COLS || cy >= GRID_ROWS)
 				return;
+
+			if (IsBase(cy, cx))
+			{
+				SDL_Log("[DEBUG] BASE DETECTED");
+				return;
+			}
 
 			if (e.button.button == SDL_BUTTON_LEFT)
 			{
@@ -172,6 +202,7 @@ public:
 				y + ghostCy * cellSize + cellSize, grey);
 		}
 
+
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
 			for (int j = 0; j < GRID_COLS; j++)
@@ -182,6 +213,7 @@ public:
 		}
 
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		DrawBase();
 		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 50);
 
 		// Draw vertical lines
@@ -206,5 +238,26 @@ public:
 				x + GRID_COLS * cellSize, screenY);
 		}
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+	}
+
+	void DrawBase()
+	{
+		SDL_Color baseColor = { 0, 200, 0, 180 };
+		SDL_Color innerColor = { 0, 100, 255, 180 };
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (IsBase(i, j))
+				{
+					float x1 = x + j * cellSize;
+					float y1 = y + i * cellSize;
+					float x2 = x1 + cellSize;
+					float y2 = y1 + cellSize;
+					UIManager::DrawSquare(renderer, x1, y1, x2, y2, baseColor);
+				}
+			}
+		}
 	}
 };
