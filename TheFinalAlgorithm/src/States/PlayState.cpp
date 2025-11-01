@@ -3,6 +3,9 @@
 #include <SDL3/SDL.h>
 #include <iostream>
 #include "../Managers/UIManager.h"
+#include "../Entities/Bullet.h"
+
+PlayState* PlayState::instance = nullptr;
 
 PlayState::PlayState(Game* g) : State(g)
 {
@@ -10,10 +13,13 @@ PlayState::PlayState(Game* g) : State(g)
 	gridEntity->Centralize();
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
+
+	instance = this;
 }
 
 PlayState::~PlayState()
 {
+	DeleteAllBullets();
 	delete gridEntity;
 	delete tst;
 }
@@ -27,11 +33,102 @@ void PlayState::HandleInput(SDL_Event& e)
 void PlayState::Update()
 {
 	gridEntity->Update();
+
+	// Update all bullets and remove destroyed ones
+	UpdateAllBullets();
+
+	CheckBulletCollisions();
+
 	tst->Update();
 }
 
 void PlayState::Render()
 {
 	gridEntity->Render();
+
+	// Render all active bullets
+	RenderAllBullets();
+
 	tst->Render();
+}
+
+void PlayState::AddBullet(Bullet* b)
+{
+	bullets.push_back(b);
+}
+
+void PlayState::UpdateAllBullets()
+{
+	for (size_t i = 0; i < bullets.size();)
+	{
+		Bullet* b = bullets[i];
+		b->Update();
+
+		if (!b->IsActive())
+		{
+			delete b;
+			bullets[i] = bullets.back();
+			bullets.pop_back();
+		}
+		else
+		{
+			++i;
+		}
+	}
+}
+
+void PlayState::RenderAllBullets()
+{
+	for (Bullet* b : bullets)
+	{
+		if (b->IsActive())
+			b->Render();
+	}
+}
+
+void PlayState::DeleteAllBullets()
+{
+	for (Bullet* b : bullets)
+	{
+		delete b;
+	}
+
+	int n = bullets.size();
+	bullets.clear();
+
+	SDL_Log("[DEBUG] Cleared %d bullets.", n);
+}
+
+void PlayState::CheckBulletCollisions()
+{
+	float x = gridEntity->GetX();
+	float y = gridEntity->GetY();
+
+	for (auto* bullet : bullets)
+	{
+		if (!bullet) continue;
+
+		SDL_FRect bRect = bullet->GetRect();
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (!gridEntity->IsBase(i, j)) continue;
+
+				SDL_FRect baseRect;
+				baseRect.x = x + j * cellSize;
+				baseRect.y = y + i * cellSize;
+				baseRect.w = cellSize;
+				baseRect.h = cellSize;
+
+				if (SDL_HasRectIntersectionFloat(&bRect, &baseRect))
+				{
+					gridEntity->ReduceHealth(10); // example: reduce 10 damage
+					SDL_Log("[DEBUG] Bullet hit base -> Damage reduced");
+					bullet->SetActive(false);
+				}
+			}
+		}
+	}
 }
