@@ -64,12 +64,4 @@ public:
 	}
 
 	TowerType GetType() const override { return TowerType::BASIC; }
-
-	~BasicTower()
-	{
-		// Clean up remaining bullets
-		/*for (Bullet* b : bullets)
-			delete b;
-		bullets.clear();*/
-	}
 };
