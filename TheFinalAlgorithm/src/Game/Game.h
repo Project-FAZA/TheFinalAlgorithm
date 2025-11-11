@@ -15,7 +15,9 @@ private:
 	State* currentState;
 
 public:
-	static float fps;
+	static double fps;
+	static double deltaTime;
+
 	bool running;
 
 	Game();

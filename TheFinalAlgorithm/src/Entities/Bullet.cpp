@@ -23,8 +23,8 @@ void Bullet::Update()
 {
 	// SDL_Log("BULLET RUNNING, AT %f %f", x, y);
 
-	x += dx * speed / Game::fps;
-	y += dy * speed / Game::fps;
+	x += dx * speed * Game::deltaTime;
+	y += dy * speed * Game::deltaTime;
 
 	if (x < 0 || x > SCREEN_WIDTH || y < 0 || y > SCREEN_HEIGHT)
 		active = false;

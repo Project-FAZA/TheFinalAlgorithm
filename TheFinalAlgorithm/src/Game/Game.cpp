@@ -10,7 +10,8 @@
 //    m_pSoundTrack = MIX_CreateTrack(m_pMixer);
 //}
 
-float Game::fps = 0;
+double Game::fps = 0;
+double Game::deltaTime = 0;
 
 Game::Game()
 {
