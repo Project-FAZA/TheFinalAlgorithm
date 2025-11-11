@@ -4,7 +4,7 @@
 #include "Bullet.h"
 #include <iostream>
 
-enum TowerType
+enum class TowerType
 {
 	NONE,
 	BASIC,

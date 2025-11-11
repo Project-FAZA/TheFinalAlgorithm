@@ -3,7 +3,7 @@
 #include <iostream>
 #include "Entity.h"
 
-enum EnemyType
+enum class EnemyType
 {
 	NONE,
 	BASIC,
