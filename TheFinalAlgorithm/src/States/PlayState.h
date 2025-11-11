@@ -7,7 +7,9 @@
 #include "../Globals.h"
 #include "../Entities/Tower.h"
 #include "../Entities/Grid.h"
+#include "../Entities/Enemy.h"
 #include "../Entities/TowerSelectionTab.h"
+#include "../DataStructures/EnemyWave.h"
 
 class Bullet;
 class PlayState : public State
@@ -24,6 +26,7 @@ private:
 	int selectedTab;
 
 	std::vector<Bullet*> bullets;
+	EnemyWave* enemies;
 public:
 	PlayState(Game* g);
 	~PlayState();

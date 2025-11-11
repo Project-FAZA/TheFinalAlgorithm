@@ -4,15 +4,18 @@
 #include <iostream>
 #include "../Managers/UIManager.h"
 #include "../Entities/Bullet.h"
+#include "../Entities/Enemies/BasicEnemy.h"
 
 PlayState* PlayState::instance = nullptr;
 
+BasicEnemy* enemy;
 PlayState::PlayState(Game* g) : State(g)
 {
 	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
 	gridEntity->Centralize();
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
+	enemy = new BasicEnemy(this->game->GetRenderer(), 0, 500, 50, 50);
 
 	instance = this;
 }
@@ -22,6 +25,7 @@ PlayState::~PlayState()
 	DeleteAllBullets();
 	delete gridEntity;
 	delete tst;
+	delete enemy;
 }
 
 void PlayState::HandleInput(SDL_Event& e)
@@ -30,10 +34,12 @@ void PlayState::HandleInput(SDL_Event& e)
 	tst->HandleInput(e);
 }
 
+
 void PlayState::Update()
 {
+	SDL_Log("Enemy (%f, %f)", enemy->GetX(), enemy->GetY());
 	gridEntity->Update();
-
+	enemy->Update();
 	// Update all bullets and remove destroyed ones
 	UpdateAllBullets();
 
@@ -45,6 +51,7 @@ void PlayState::Update()
 void PlayState::Render()
 {
 	gridEntity->Render();
+	enemy->Render();
 
 	// Render all active bullets
 	RenderAllBullets();
