@@ -41,7 +41,6 @@ void PlayState::HandleInput(SDL_Event& e)
 
 void PlayState::Update()
 {
-	SDL_Log("Enemy (%f, %f)", enemy->GetX(), enemy->GetY());
 	gridEntity->Update();
 	enemy->Update();
 	// Update all bullets and remove destroyed ones
@@ -132,7 +131,6 @@ void PlayState::CheckBulletCollisions()
 		{
 			for (auto* enemy : GetAllEnemies())
 			{
-				SDL_Log("Total: %d", GetAllEnemies().size());
 				auto enemyRect = enemy->GetRect();
 				if (SDL_HasRectIntersectionFloat(&bRect, &enemyRect))
 				{
