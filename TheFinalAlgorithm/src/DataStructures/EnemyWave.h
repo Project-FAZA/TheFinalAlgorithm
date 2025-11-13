@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "../Entities/Enemy.h"
+#include "EnemyQueue.h"
 
 /*
 LOGIC
@@ -15,8 +16,10 @@ LOGIC
 class EnemyWave
 {
 	std::vector<Enemy*> enemies;
+	EnemyQueue enemiesToSpawn;
 	int round = 1;
 
+	// SpawnEnemy() { pop from enemiesToSpawn; push to enemies }
 	// GenerateEnemies();
 	// ----------------------------------------------
 	// Enemy generation formulas
@@ -49,4 +52,9 @@ class EnemyWave
 
 	// Enemy* GetStrongest();
 	// void Clear();
+
+	/*bool Empty()
+	{
+		return (enemies.size() + enemiesToSpawn.GetSize()) == 0;
+	}*/
 };
