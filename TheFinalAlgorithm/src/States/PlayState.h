@@ -3,15 +3,12 @@
 #include <vector>
 
 #include "./State.h"
-#include <SDL3/SDL_events.h>
-#include "../Globals.h"
-#include "../Entities/Tower.h"
 #include "../Entities/Grid.h"
-#include "../Entities/Enemy.h"
 #include "../Entities/TowerSelectionTab.h"
 #include "../DataStructures/EnemyWave.h"
 
 class Bullet;
+class Enemy;
 class PlayState : public State
 {
 private:
@@ -40,6 +37,8 @@ public:
 	void UpdateAllBullets();
 	void RenderAllBullets();
 	void DeleteAllBullets();
+
+	std::vector<Enemy*> GetAllEnemies();
 
 	void CheckBulletCollisions();
 

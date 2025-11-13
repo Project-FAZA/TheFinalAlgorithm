@@ -4,7 +4,11 @@
 #include <iostream>
 #include "../Managers/UIManager.h"
 #include "../Entities/Bullet.h"
+#include "../Entities/Enemy.h"
 #include "../Entities/Enemies/BasicEnemy.h"
+#include <SDL3/SDL_events.h>
+#include "../Globals.h"
+#include "../Entities/Tower.h"
 
 PlayState* PlayState::instance = nullptr;
 
@@ -106,6 +110,13 @@ void PlayState::DeleteAllBullets()
 	SDL_Log("[DEBUG] Cleared %d bullets.", n);
 }
 
+std::vector<Enemy*> PlayState::GetAllEnemies()
+{
+	std::vector<Enemy*> enemies;
+	enemies.push_back(enemy);
+	return enemies;
+}
+
 void PlayState::CheckBulletCollisions()
 {
 	float x = gridEntity->GetX();
@@ -117,23 +128,41 @@ void PlayState::CheckBulletCollisions()
 
 		SDL_FRect bRect = bullet->GetRect();
 
-		for (int i = 0; i < GRID_ROWS; i++)
+		if (bullet->friendly)
 		{
-			for (int j = 0; j < GRID_COLS; j++)
+			for (auto* enemy : GetAllEnemies())
 			{
-				if (!gridEntity->IsBase(i, j)) continue;
-
-				SDL_FRect baseRect;
-				baseRect.x = x + j * cellSize;
-				baseRect.y = y + i * cellSize;
-				baseRect.w = cellSize;
-				baseRect.h = cellSize;
-
-				if (SDL_HasRectIntersectionFloat(&bRect, &baseRect))
+				SDL_Log("Total: %d", GetAllEnemies().size());
+				auto enemyRect = enemy->GetRect();
+				if (SDL_HasRectIntersectionFloat(&bRect, &enemyRect))
 				{
-					gridEntity->ReduceHealth(10); // example: reduce 10 damage
-					SDL_Log("[DEBUG] Bullet hit base -> Damage reduced");
+
+					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
 					bullet->SetActive(false);
+				}
+			}
+		}
+		else
+		{
+			for (int i = 0; i < GRID_ROWS; i++)
+			{
+				for (int j = 0; j < GRID_COLS; j++)
+				{
+
+					if (!gridEntity->IsBase(i, j)) continue;
+
+					SDL_FRect baseRect;
+					baseRect.x = x + j * cellSize;
+					baseRect.y = y + i * cellSize;
+					baseRect.w = cellSize;
+					baseRect.h = cellSize;
+
+					if (SDL_HasRectIntersectionFloat(&bRect, &baseRect))
+					{
+						gridEntity->ReduceHealth(10); // example: reduce 10 damage
+						SDL_Log("[DEBUG] Bullet hit base -> Damage reduced");
+						bullet->SetActive(false);
+					}
 				}
 			}
 		}
