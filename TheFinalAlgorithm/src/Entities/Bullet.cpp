@@ -1,9 +1,10 @@
 #include "Bullet.h"
 #include "../States/PlayState.h"
 
-Bullet::Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s)
+Bullet::Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, bool f)
 	: Entity(renderer, "Square.png", x, y, 10, 10)
 {
+	friendly = f;
 	float vx = tx - x;
 	float vy = ty - y;
 	float len = std::sqrt(vx * vx + vy * vy);

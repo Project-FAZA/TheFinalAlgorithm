@@ -13,7 +13,9 @@ private:
 	float speed = 0;
 
 public:
-	Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s);
+	bool friendly;
+
+	Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, bool f = true);
 
 	void Update() override;
 };
