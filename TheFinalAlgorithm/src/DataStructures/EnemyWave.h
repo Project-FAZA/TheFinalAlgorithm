@@ -1,6 +1,8 @@
 #pragma once
 
 #include <vector>
+#include <algorithm>
+#include <cmath>
 #include "../Entities/Enemy.h"
 #include "EnemyQueue.h"
 
@@ -15,46 +17,264 @@ LOGIC
 
 class EnemyWave
 {
-	std::vector<Enemy*> enemies;
-	EnemyQueue enemiesToSpawn;
+private:
+	std::vector<Enemy*> enemies;  // Heap storage for active enemies
+	EnemyQueue* enemiesToSpawn;    // Custom queue for enemies waiting to spawn
 	int round = 1;
 
-	// SpawnEnemy() { pop from enemiesToSpawn; push to enemies }
-	// GenerateEnemies();
-	// ----------------------------------------------
-	// Enemy generation formulas
-	// ----------------------------------------------
-
-	// Total enemies per round:
-	// Linear growth:
-	//     T = B + G * R
-	// Exponential growth:
-	//     T = B * pow(M, (R - 1))
-	// where:
-	//     T = total enemies
-	//     B = base count (e.g. 5)
-	//     G = growth rate per round (e.g. 2)
-	//     M = multiplier (e.g. 1.2)
-	//     R = round number
-
-	// Proportions of enemy types:
-	//     w_easy   = max(0.5 - 0.03 * (R - 1), 0.1)
-	//     w_medium = min(0.3 + 0.02 * (R - 1), 0.5)
-	//     w_hard   = 1 - (w_easy + w_medium)
-
-	// Final enemy counts:
-	//     E_easy   = round(T * w_easy)
-	//     E_medium = round(T * w_medium)
-	//     E_hard   = T - (E_easy + E_medium)
-
-	// These formulas make total enemies increase each round,
-	// while shifting the ratio from easy -> medium -> hard over time.
-
-	// Enemy* GetStrongest();
-	// void Clear();
-
-	/*bool Empty()
+	// Heap operations
+	void heapifyUp(int index)
 	{
-		return (enemies.size() + enemiesToSpawn.GetSize()) == 0;
-	}*/
+		while (index > 0)
+		{
+			int parent = (index - 1) / 2;
+			if (enemies[parent]->GetPriority() < enemies[index]->GetPriority())
+			{  // Enemy with higher priority goes up
+				std::swap(enemies[parent], enemies[index]);
+				index = parent;
+			}
+			else
+			{
+				break;
+			}
+		}
+	}
+
+	void heapifyDown(int index)
+	{
+		int size = enemies.size();
+		while (true)
+		{
+			int leftChild = 2 * index + 1;
+			int rightChild = 2 * index + 2;
+			int strongest = index;
+
+			if (leftChild < size && enemies[strongest]->GetPriority() < enemies[leftChild]->GetPriority())
+			{
+				strongest = leftChild;
+			}
+
+			if (rightChild < size && enemies[strongest]->GetPriority() < enemies[rightChild]->GetPriority())
+			{
+				strongest = rightChild;
+			}
+
+			if (strongest != index)
+			{
+				std::swap(enemies[index], enemies[strongest]);
+				index = strongest;
+			}
+			else
+			{
+				break;
+			}
+		}
+	}
+
+public:
+	// Constructor
+	EnemyWave()
+	{
+		enemiesToSpawn = new EnemyQueue();
+	}
+
+	void UpdateAll()
+	{
+		for (int i = 0; i < enemies.size(); ++i)
+		{
+			if (!enemies[i]->IsActive())
+			{
+				RemoveEnemy(i);
+				continue;
+			}
+			if (enemies[i]) enemies[i]->Update();
+		}
+	}
+
+	// Priority Queue operations
+	Enemy* GetStrongest()
+	{
+		if (enemies.empty())
+		{
+			return nullptr;
+		}
+		return enemies[0];  // Top of heap is strongest enemy
+	}
+
+	void Push(Enemy* enemy)
+	{
+		enemies.push_back(enemy);
+		heapifyUp(enemies.size() - 1);
+	}
+
+	void Pop()
+	{
+		if (enemies.empty()) return;
+
+		enemies[0] = enemies.back();
+		enemies.pop_back();
+		if (!enemies.empty())
+		{
+			heapifyDown(0);
+		}
+	}
+
+	void RemoveEnemy(Enemy* enemy)
+	{
+		// Find the enemy in the heap
+		for (int i = 0; i < enemies.size(); ++i)
+		{
+			if (enemies[i] == enemy)
+			{
+				// Swap with last element and remove
+				delete enemies[i];
+				enemies[i] = enemies.back();
+				enemies.pop_back();
+
+				// Restore heap property
+				if (i < enemies.size())
+				{
+					heapifyUp(i);
+					heapifyDown(i);
+				}
+				break;
+			}
+		}
+	}
+
+	void RemoveEnemy(int index)
+	{
+		if (index < 0 || index >= enemies.size())
+		{
+			return; // Invalid index
+		}
+
+		// Delete the enemy at the specified index
+		delete enemies[index];
+
+		// If it's not the last element, swap with last and heapify
+		if (index != enemies.size() - 1)
+		{
+			enemies[index] = enemies.back();
+			enemies.pop_back();
+
+			// Restore heap property
+			heapifyUp(index);
+			heapifyDown(index);
+		}
+		else
+		{
+			// If it's the last element, just remove it
+			enemies.pop_back();
+		}
+	}
+
+	// Spawn management
+	void SpawnEnemy()
+	{
+		Enemy* enemy = enemiesToSpawn->Dequeue();
+		if (enemy)
+		{
+			Push(enemy);
+		}
+	}
+
+	bool HasEnemiesToSpawn() const
+	{
+		return !enemiesToSpawn->Empty();
+	}
+
+	void AddEnemyToSpawn(Enemy* enemy)
+	{
+		enemiesToSpawn->Enqueue(enemy);
+	}
+
+	// Round management
+	void GenerateEnemies()
+	{
+		Clear();
+
+		// Total enemies per round - using linear growth
+		int baseCount = 5;
+		int growthRate = 2;
+		int totalEnemies = baseCount + growthRate * round;
+
+		// Calculate weights for enemy types
+		double w_easy = std::max(0.5 - 0.03 * (round - 1), 0.1);
+		double w_medium = std::min(0.3 + 0.02 * (round - 1), 0.5);
+		double w_hard = 1.0 - (w_easy + w_medium);
+
+		// Calculate enemy counts
+		int easyCount = static_cast<int>(std::round(totalEnemies * w_easy));
+		int mediumCount = static_cast<int>(std::round(totalEnemies * w_medium));
+		int hardCount = totalEnemies - (easyCount + mediumCount);
+
+		// Generate enemies and add to spawn queue
+		for (int i = 0; i < easyCount; ++i)
+		{
+			// AddEnemyToSpawn(new EasyEnemy(round));  // Assuming Enemy subclasses
+		}
+		for (int i = 0; i < mediumCount; ++i)
+		{
+			// AddEnemyToSpawn(new MediumEnemy(round));
+		}
+		for (int i = 0; i < hardCount; ++i)
+		{
+			// AddEnemyToSpawn(new HardEnemy(round));
+		}
+	}
+
+	void NextRound()
+	{
+		round++;
+		GenerateEnemies();
+	}
+
+	// Getters
+	int GetRound() const { return round; }
+
+	size_t GetActiveEnemyCount() const { return enemies.size(); }
+
+	size_t GetTotalEnemyCount() const
+	{
+		return enemies.size() + enemiesToSpawn->GetSize();
+	}
+
+	// Utility methods
+	bool Empty() const
+	{
+		return enemies.empty() && !HasEnemiesToSpawn();
+	}
+
+	bool HasActiveEnemies() const
+	{
+		return !enemies.empty();
+	}
+
+	void Clear()
+	{
+		int n = 0;
+		for (Enemy* enemy : enemies)
+		{
+			delete enemy;
+			n++;
+		}
+		enemies.clear();
+
+		while (!enemiesToSpawn->Empty())
+		{
+			Enemy* enemy = enemiesToSpawn->Dequeue();
+			delete enemy;
+			n++;
+		}
+
+		SDL_Log("[CLEANUP] Deleted %d enemies", n);
+	}
+
+	// Destructor
+	~EnemyWave()
+	{
+		Clear();
+		if (enemiesToSpawn) delete enemiesToSpawn;
+	}
 };
