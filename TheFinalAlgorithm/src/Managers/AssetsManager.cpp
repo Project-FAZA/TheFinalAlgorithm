@@ -59,7 +59,7 @@ void AssetsManager::Clear()
 	int x = fonts.size();
 	fonts.clear();
 
-	SDL_Log("[DEBUG] Cleared %d Fonts", x);
+	SDL_Log("[CLEANUP] Cleared %d Fonts", x);
 
 	for (auto& t : textures)
 		SDL_DestroyTexture(t.second);
@@ -67,5 +67,5 @@ void AssetsManager::Clear()
 	x = textures.size();
 	textures.clear();
 
-	SDL_Log("[DEBUG] Cleared %d Textures", x);
+	SDL_Log("[CLEANUP] Cleared %d Textures", x);
 }
