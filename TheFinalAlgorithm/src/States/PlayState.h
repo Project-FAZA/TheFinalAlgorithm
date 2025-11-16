@@ -23,7 +23,7 @@ private:
 	int selectedTab;
 
 	std::vector<Bullet*> bullets;
-	EnemyWave* enemies;
+	EnemyWave* enemyWave;
 public:
 	PlayState(Game* g);
 	~PlayState();
