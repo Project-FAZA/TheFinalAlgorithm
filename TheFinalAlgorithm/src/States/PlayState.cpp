@@ -13,6 +13,7 @@
 PlayState* PlayState::instance = nullptr;
 
 BasicEnemy* enemy;
+
 PlayState::PlayState(Game* g) : State(g)
 {
 	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
@@ -20,6 +21,10 @@ PlayState::PlayState(Game* g) : State(g)
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
 	enemy = new BasicEnemy(this->game->GetRenderer(), 0, 500, 50, 50);
+
+	enemyWave = new EnemyWave();
+	enemyWave->AddEnemyToSpawn(enemy);
+	enemyWave->SpawnEnemy();
 
 	instance = this;
 }
@@ -29,7 +34,7 @@ PlayState::~PlayState()
 	DeleteAllBullets();
 	delete gridEntity;
 	delete tst;
-	delete enemy;
+	delete enemyWave;
 }
 
 void PlayState::HandleInput(SDL_Event& e)
@@ -42,7 +47,8 @@ void PlayState::HandleInput(SDL_Event& e)
 void PlayState::Update()
 {
 	gridEntity->Update();
-	enemy->Update();
+
+	enemyWave->UpdateAll();
 	// Update all bullets and remove destroyed ones
 	UpdateAllBullets();
 
@@ -106,7 +112,7 @@ void PlayState::DeleteAllBullets()
 	int n = bullets.size();
 	bullets.clear();
 
-	SDL_Log("[DEBUG] Cleared %d bullets.", n);
+	SDL_Log("[CLEANUP] Cleared %d bullets.", n);
 }
 
 std::vector<Enemy*> PlayState::GetAllEnemies()
