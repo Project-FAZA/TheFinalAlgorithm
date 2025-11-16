@@ -27,4 +27,6 @@ public:
 	}
 
 	virtual EnemyType GetType() const { return EnemyType::NONE; }
+
+	int GetPriority() const { return health; }
 };
