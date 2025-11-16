@@ -4,18 +4,21 @@
 
 class EnemyQueue
 {
-
 private:
 	EnemyNode* head;
 	EnemyNode* tail;
 
+	size_t size;
+
 public:
 	EnemyQueue(Enemy* enemy = nullptr) : head(nullptr), tail(nullptr)
 	{
+		size = 0;
 		if (enemy)
 		{
 			head = new EnemyNode(enemy);
 			tail = head;
+			size++;
 		}
 	}
 
@@ -33,6 +36,7 @@ public:
 			tail->next = n;
 			tail = n;
 		}
+		size++;
 	}
 
 	Enemy* Dequeue()
@@ -49,6 +53,10 @@ public:
 		}
 
 		delete temp;
+		size--;
 		return data;
 	}
+
+	bool Empty() const { return head == nullptr; }
+	size_t GetSize() const { return size; }
 };
