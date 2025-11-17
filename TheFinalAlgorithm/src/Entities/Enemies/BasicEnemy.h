@@ -27,21 +27,21 @@ public:
 
 	void Update() override
 	{
-		Enemy::Render();
+		Enemy::Update();
 
 		double dX = 40.0 * Game::deltaTime;
 
-		this->x += dX;
+		this->x += static_cast<float>(dX);
 	}
 
 	void Render() override
 	{
-		Entity::Render();
+		Enemy::Render();
 	}
 
 	void Shoot(float tx, float ty)
 	{
-		new Bullet(renderer, x, y, tx, ty, 500);
+		new Bullet(renderer, x, y, tx, ty, 500, false);
 	}
 
 	EnemyType GetType() const override { return EnemyType::BASIC; }

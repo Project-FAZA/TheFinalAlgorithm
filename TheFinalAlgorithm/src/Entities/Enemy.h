@@ -21,9 +21,28 @@ public:
 	{
 	}
 
+	virtual ~Enemy() = default;
+
 	void Update() override
 	{
-		if (health == 0) std::cout << health;
+		if (health <= 0) Die();
+	}
+
+	void Render()
+	{
+		Entity::Render();
+	}
+
+	void Die()
+	{
+		active = false;
+		std::cout << "NO LONGER ACTIVE" << std::endl;
+	}
+
+	void TakeDamage(int dmg)
+	{
+		health -= dmg;
+		std::cout << "HP: " << health << std::endl;
 	}
 
 	virtual EnemyType GetType() const { return EnemyType::NONE; }
