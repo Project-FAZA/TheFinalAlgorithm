@@ -23,7 +23,7 @@ private:
 	int round = 1;
 
 	// Heap operations
-	void heapifyUp(int index)
+	void HeapifyUp(int index)
 	{
 		while (index > 0)
 		{
@@ -40,9 +40,9 @@ private:
 		}
 	}
 
-	void heapifyDown(int index)
+	void HeapifyDown(int index)
 	{
-		int size = enemies.size();
+		int size = static_cast<int>(enemies.size());
 		while (true)
 		{
 			int leftChild = 2 * index + 1;
@@ -84,10 +84,24 @@ public:
 		{
 			if (!enemies[i]->IsActive())
 			{
+				SDL_Log("FOUND DEAD ENEMY");
 				RemoveEnemy(i);
 				continue;
 			}
 			if (enemies[i]) enemies[i]->Update();
+		}
+	}
+
+	void RenderAll()
+	{
+		for (int i = 0; i < enemies.size(); ++i)
+		{
+			if (!enemies[i]->IsActive())
+			{
+				continue;
+			}
+
+			if (enemies[i]) enemies[i]->Render();
 		}
 	}
 
@@ -104,7 +118,7 @@ public:
 	void Push(Enemy* enemy)
 	{
 		enemies.push_back(enemy);
-		heapifyUp(enemies.size() - 1);
+		HeapifyUp(static_cast<int>(enemies.size()) - 1);
 	}
 
 	void Pop()
@@ -115,7 +129,7 @@ public:
 		enemies.pop_back();
 		if (!enemies.empty())
 		{
-			heapifyDown(0);
+			HeapifyDown(0);
 		}
 	}
 
@@ -134,8 +148,8 @@ public:
 				// Restore heap property
 				if (i < enemies.size())
 				{
-					heapifyUp(i);
-					heapifyDown(i);
+					HeapifyUp(i);
+					HeapifyDown(i);
 				}
 				break;
 			}
@@ -159,8 +173,8 @@ public:
 			enemies.pop_back();
 
 			// Restore heap property
-			heapifyUp(index);
-			heapifyDown(index);
+			HeapifyUp(index);
+			HeapifyDown(index);
 		}
 		else
 		{

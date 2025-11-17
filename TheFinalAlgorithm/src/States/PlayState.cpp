@@ -23,6 +23,8 @@ PlayState::PlayState(Game* g) : State(g)
 	enemy = new BasicEnemy(this->game->GetRenderer(), 0, 500, 50, 50);
 
 	enemyWave = new EnemyWave();
+
+	// Testing
 	enemyWave->AddEnemyToSpawn(enemy);
 	enemyWave->SpawnEnemy();
 
@@ -32,6 +34,7 @@ PlayState::PlayState(Game* g) : State(g)
 PlayState::~PlayState()
 {
 	DeleteAllBullets();
+
 	delete gridEntity;
 	delete tst;
 	delete enemyWave;
@@ -60,7 +63,8 @@ void PlayState::Update()
 void PlayState::Render()
 {
 	gridEntity->Render();
-	enemy->Render();
+
+	enemyWave->RenderAll();
 
 	// Render all active bullets
 	RenderAllBullets();
@@ -142,6 +146,7 @@ void PlayState::CheckBulletCollisions()
 				{
 
 					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
+					enemy->TakeDamage(10);
 					bullet->SetActive(false);
 				}
 			}
