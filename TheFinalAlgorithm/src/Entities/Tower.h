@@ -22,9 +22,16 @@ public:
 	{
 	}
 
+	virtual ~Tower() = default;
+
 	void Update() override
 	{
 		if (health == 0) std::cout << health;
+	}
+
+	void Render() override
+	{
+		Entity::Render();
 	}
 
 	virtual TowerType GetType() const { return TowerType::NONE; }

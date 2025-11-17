@@ -25,19 +25,12 @@ void BasicTower::HandleInput(SDL_Event& e)
 
 void BasicTower::Update()
 {
-
+	Tower::Update();
 }
 
 void BasicTower::Render()
 {
-	Entity::Render();
-
-	// Render all active bullets
-	/*for (Bullet* b : bullets)
-	{
-	if (b->IsActive())
-	b->Render();
-	}*/
+	Tower::Render();
 }
 
 void BasicTower::Shoot(float tx, float ty)
