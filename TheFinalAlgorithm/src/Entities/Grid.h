@@ -23,7 +23,7 @@ private:
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
-		: Entity(renderer, "Background.bmp", x, y), selectedTab(sT)
+		: Entity(renderer, "background2.png", x, y), selectedTab(sT)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
@@ -249,8 +249,7 @@ public:
 
 	void DrawBase()
 	{
-		SDL_Color baseColor = { 0, 200, 0, 180 };
-		SDL_Color innerColor = { 0, 100, 255, 180 };
+		SDL_Color baseColor = { 0, 200, 0, 75 };
 
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
@@ -284,7 +283,7 @@ public:
 
 	void DrawPathway()
 	{
-		SDL_Color pathColor = { 255, 0, 0, 100 };  // Red with transparency
+		SDL_Color pathColor = { 255, 0, 0, 75 };  // Red with transparency
 
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
