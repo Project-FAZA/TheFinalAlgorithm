@@ -1,26 +1,49 @@
 #pragma once
 
-#include "./State.h"
-#include <SDL3/SDL_events.h>
-#include "../Globals.h"
-#include "../Entities/Tower.h"
-#include "../Game/Game.h"
+#include <vector>
 
+#include "./State.h"
+#include "../Cooldown/Cooldown.h"
+#include "../Entities/Grid.h"
+#include "../Entities/TowerSelectionTab.h"
+#include "../DataStructures/EnemyWave.h"
+
+class Bullet;
+class Enemy;
 class PlayState : public State
 {
 private:
-	int offset = 150;
-	int cellSize = 50;
-	int gridCols = SCREEN_WIDTH / cellSize;
+	float offset = 150;
+	float cellSize = 50;
+	int gridCols = 15;
 	int gridRows = 10;
-	Tower* t ;
-public:
-	PlayState(Game* g) : State(g) {
-		t = new Tower(g->GetRenderer(), 2, 3);
-	
-	}
 
-	void HandleInput(SDL_Event& e);
-	void Update();
-	void Render();
+	Grid* gridEntity;
+
+	TowerSelectionTab* tst;
+	int selectedTab;
+
+	std::vector<Bullet*> bullets;
+	EnemyWave* enemyWave;
+
+	Cooldown spawnCooldown;
+public:
+	PlayState(Game* g);
+	~PlayState();
+
+	void HandleInput(SDL_Event& e) override;
+	void Update() override;
+	void Render() override;
+
+	void AddBullet(Bullet* b);
+
+	void UpdateAllBullets();
+	void RenderAllBullets();
+	void DeleteAllBullets();
+
+	const std::vector<Enemy*>& GetAllEnemies() const;
+
+	void CheckBulletCollisions();
+
+	static PlayState* instance;
 };

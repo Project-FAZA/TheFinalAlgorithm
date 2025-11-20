@@ -3,6 +3,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_mixer.h>
 #include <SDL3/SDL_ttf.h>
+#include <SDL3/SDL_image.h>
 
 #include "../States/State.h"
 
@@ -14,6 +15,9 @@ private:
 	State* currentState;
 
 public:
+	static double fps;
+	static double deltaTime;
+
 	bool running;
 
 	Game();

@@ -13,16 +13,16 @@ class MenuState : public State
 private:
 	int selected = 0;
 	std::vector<std::string> opts = { "Play", "Settings","Credits", "Quit" };
-	int selectorY = 0;
+	float selectorY = 0;
 
-	int spacing = 100;
-	float totalHeight = opts.size() * spacing;
-	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2);
+	float spacing = 100;
+	float totalHeight = (float)opts.size() * spacing;
+	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2) + 100;
 
 public:
 	MenuState(Game* g) : State(g) {}
 
-	void HandleInput(SDL_Event& e);
-	void Update();
-	void Render();
+	void HandleInput(SDL_Event& e) override;
+	void Update() override;
+	void Render() override;
 };

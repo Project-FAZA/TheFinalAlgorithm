@@ -2,77 +2,181 @@
 #include "../Game/Game.h"
 #include <SDL3/SDL.h>
 #include <iostream>
+#include "../Managers/UIManager.h"
+#include "../Entities/Bullet.h"
+#include "../Entities/Enemy.h"
+#include "../Entities/Enemies/BasicEnemy.h"
+#include <SDL3/SDL_events.h>
+#include "../Globals.h"
+#include "../Entities/Tower.h"
+
+PlayState* PlayState::instance = nullptr;
+
+PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
+{
+	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
+	gridEntity->Centralize();
+
+	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
+
+	enemyWave = new EnemyWave(this->game->GetRenderer());
+
+	// Testing
+	enemyWave->GenerateEnemies();
+
+	instance = this;
+}
+
+PlayState::~PlayState()
+{
+	DeleteAllBullets();
+
+	delete gridEntity;
+	delete tst;
+	delete enemyWave;
+}
 
 void PlayState::HandleInput(SDL_Event& e)
 {
+	gridEntity->HandleInput(e);
+	tst->HandleInput(e);
 }
+
 
 void PlayState::Update()
 {
-	t->Update();
+	gridEntity->Update();
+
+	spawnCooldown.Update(this->game->deltaTime);
+	if (enemyWave->HasEnemiesToSpawn() && !spawnCooldown.Pending())
+	{
+		enemyWave->SpawnEnemy();
+		spawnCooldown.Activate();
+	}
+
+	if (enemyWave->Empty()) enemyWave->NextRound();
+
+	enemyWave->UpdateAll();
+	// Update all bullets and remove destroyed ones
+	UpdateAllBullets();
+
+	CheckBulletCollisions();
+
+	tst->Update();
 }
 
-void DrawSquare(SDL_Renderer* r, int x1, int y1, int x2, int y2, SDL_Color c);
 void PlayState::Render()
 {
-	SDL_Renderer* renderer = this->game->GetRenderer();
+	gridEntity->Render();
 
-	for (int y = 0; y < gridRows; y++)
-	{
-		for (int x = 0; x < gridCols; x++)
-		{
-			// Calculate square boundaries
-			int x1 = x * cellSize;
-			int y1 = offset + y * cellSize;
-			int x2 = x1 + cellSize;
-			int y2 = y1 + cellSize;
+	enemyWave->RenderAll();
 
-			SDL_Color color;
+	// Render all active bullets
+	RenderAllBullets();
 
-			// --- Rightmost 4 columns = green ---
-			if (x >= gridCols - 4)
-				color = { 0, 255, 0, 255 };
-
-			// --- Top 4 or bottom 4 rows = blue ---
-			else if (y < 4 || y >= gridRows - 4)
-				color = { 0, 0, 255, 255 };
-
-			// --- Everything else = red ---
-			else
-				color = { 255, 0, 0, 255 };
-
-			DrawSquare(renderer, x1, y1, x2, y2, color);
-		}
-	}
-
-	// --- Optionally draw grid lines over colored squares ---
-	SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255);
-	for (int x = 0; x <= gridCols; x++)
-	{
-		int screenX = x * cellSize;
-		SDL_RenderLine(renderer, screenX, offset, screenX, offset + gridRows * cellSize);
-	}
-
-	for (int y = 0; y <= gridRows; y++)
-	{
-		int screenY = offset + y * cellSize;
-		SDL_RenderLine(renderer, 0, screenY, SCREEN_WIDTH, screenY);
-	}
-	t->Render();
+	tst->Render();
 }
 
-void DrawSquare(SDL_Renderer* r, int x1, int y1, int x2, int y2, SDL_Color c)
+void PlayState::AddBullet(Bullet* b)
 {
-	// Ensure x1 < x2 and y1 < y2 for safety
-	if (x2 < x1) std::swap(x1, x2);
-	if (y2 < y1) std::swap(y1, y2);
+	bullets.push_back(b);
+}
 
-	SDL_FRect rect;
-	rect.x = x1;
-	rect.y = y1;
-	rect.w = x2 - x1;
-	rect.h = y2 - y1;
+void PlayState::UpdateAllBullets()
+{
+	for (size_t i = 0; i < bullets.size();)
+	{
+		Bullet* b = bullets[i];
+		b->Update();
 
-	SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
-	SDL_RenderFillRect(r, &rect);
+		if (!b->IsActive())
+		{
+			delete b;
+			bullets[i] = bullets.back();
+			bullets.pop_back();
+		}
+		else
+		{
+			++i;
+		}
+	}
+}
+
+void PlayState::RenderAllBullets()
+{
+	for (Bullet* b : bullets)
+	{
+		if (b->IsActive())
+			b->Render();
+	}
+}
+
+void PlayState::DeleteAllBullets()
+{
+	for (Bullet* b : bullets)
+	{
+		delete b;
+	}
+
+	int n = bullets.size();
+	bullets.clear();
+
+	SDL_Log("[CLEANUP] Cleared %d bullets.", n);
+}
+
+const std::vector<Enemy*>& PlayState::GetAllEnemies() const
+{
+	return enemyWave->GetAllEnemies();
+}
+
+void PlayState::CheckBulletCollisions()
+{
+	float x = gridEntity->GetX();
+	float y = gridEntity->GetY();
+
+	for (auto* bullet : bullets)
+	{
+		if (!bullet) continue;
+
+		SDL_FRect bRect = bullet->GetRect();
+
+		if (bullet->friendly)
+		{
+			for (auto* enemy : GetAllEnemies())
+			{
+				auto enemyRect = enemy->GetRect();
+				if (SDL_HasRectIntersectionFloat(&bRect, &enemyRect))
+				{
+
+					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
+					enemy->TakeDamage(10);
+					bullet->SetActive(false);
+				}
+			}
+		}
+		else
+		{
+			for (int i = 0; i < GRID_ROWS; i++)
+			{
+				for (int j = 0; j < GRID_COLS; j++)
+				{
+
+					if (!gridEntity->IsBase(i, j)) continue;
+
+					SDL_FRect baseRect;
+					baseRect.x = x + j * cellSize;
+					baseRect.y = y + i * cellSize;
+					baseRect.w = cellSize;
+					baseRect.h = cellSize;
+
+					if (SDL_HasRectIntersectionFloat(&bRect, &baseRect))
+					{
+						gridEntity->ReduceHealth(10); // example: reduce 10 damage
+						SDL_Log("[DEBUG] Bullet hit base -> Damage reduced");
+						bullet->SetActive(false);
+					}
+				}
+			}
+		}
+	}
 }

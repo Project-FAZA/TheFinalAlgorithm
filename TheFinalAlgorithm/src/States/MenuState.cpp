@@ -1,11 +1,13 @@
 #include "MenuState.h"
 #include "PlayState.h"
 #include "../Game/Game.h"
+#include "SettingsState.h"
 #include <iostream>
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_ttf.h>
-#include "../Entities/Entity.h"
+#include "../Managers/UIManager.h"
+#include "../Managers/AssetsManager.h"
 
 void MenuState::HandleInput(SDL_Event& e)
 {
@@ -34,7 +36,12 @@ void MenuState::HandleInput(SDL_Event& e)
 			{
 				this->game->ChangeState(new PlayState(this->game));
 			}
-			else if(selected == 3){
+			else if (selected == 1)
+			{
+				this->game->ChangeState(new SettingsState(this->game));
+			}
+			else if (selected == 3)
+			{
 				this->game->running = false;
 
 			}
@@ -45,9 +52,10 @@ void MenuState::HandleInput(SDL_Event& e)
 
 void MenuState::Update()
 {
-	int selectorTargetY = startY + selected * spacing;
+	float selectorTargetY = startY + selected * spacing;
 
 	static bool initialized = false;
+
 	if (!initialized)
 	{
 		selectorY = selectorTargetY;
@@ -59,44 +67,16 @@ void MenuState::Update()
 	selectorY += (selectorTargetY - selectorY) * lerpFactor;
 }
 
-void DrawText(SDL_Renderer* renderer, TTF_Font* font, const char* text,
-	SDL_Color color, float x, float y, bool center = false)
-{
-	if (!renderer || !font || !text) return;
-
-	SDL_Surface* surface = TTF_RenderText_Solid(font, text, 0, color);
-	if (!surface)
-	{
-		SDL_Log("[ERR] Failed to render text surface: %s", SDL_GetError());
-		return;
-	}
-
-	SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
-	if (!texture)
-	{
-		SDL_Log("[ERR] Failed to create texture from surface: %s", SDL_GetError());
-		SDL_DestroySurface(surface);
-		return;
-	}
-
-	float w, h;
-	SDL_GetTextureSize(texture, &w, &h);
-
-	SDL_FRect dst;
-	if (center)
-		dst = { x - w / 2.0f, y - h / 2.0f, w, h };
-	else
-		dst = { x, y, w, h };
-
-	SDL_RenderTexture(renderer, texture, nullptr, &dst);
-
-	SDL_DestroySurface(surface);
-	SDL_DestroyTexture(texture);
-}
-
 void MenuState::Render()
 {
-	static auto font = TTF_OpenFont("Assets/Fonts/PS2P/PressStart2P-Regular.ttf", 40);
+	static auto menuFont = AssetsManager::LoadFont("Future Glitch.ttf", 100);
+
+	if (!menuFont)
+	{
+		SDL_Log("[ERR] Menu Font not found");
+	}
+
+	static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 40);
 
 	if (!font)
 	{
@@ -104,11 +84,14 @@ void MenuState::Render()
 	}
 
 	static SDL_Color white = { 255, 255, 255, 255 };
-	static SDL_Color green = { 0, 255, 0, 255 };
+	static SDL_Color green = { 255, 0, 150, 255 };
+	static SDL_Color purple = { 255, 0, 255, 255 };
 
-	DrawText(this->game->GetRenderer(), font, ">", green, SCREEN_HEIGHT / 2 - 275, selectorY, false);
+	UIManager::DrawText(this->game->GetRenderer(), menuFont, "THE FINAL ALGORITHM", purple, SCREEN_WIDTH / 2.0 - 525.0, 100);
+	UIManager::DrawText(this->game->GetRenderer(), font, ">", green, SCREEN_WIDTH / 2.0 - 600, selectorY, false);
+
 	for (int i = 0; i < opts.size(); i++)
 	{
-		DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, 720 / 2 - 200, startY + i * spacing, false);
+		UIManager::DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, SCREEN_WIDTH / 2 - 525, startY + i * spacing, false);
 	}
 }

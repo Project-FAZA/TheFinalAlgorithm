@@ -1,6 +1,8 @@
 #include "Entity.h"
+#include <SDL3/SDL_image.h>
+#include "../Managers/AssetsManager.h"
 
-Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, float y, int w, int h)
+Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, float y, float w, float h)
 	: renderer(renderer),
 	texture(nullptr),
 	x(x),
@@ -9,37 +11,34 @@ Entity::Entity(SDL_Renderer* renderer, const std::string& imagePath, float x, fl
 	height(0),
 	active(true)
 {
-	// Load image as surface
-	SDL_Surface* surface = SDL_LoadBMP(imagePath.c_str());
-	if (!surface)
-	{
-		SDL_Log("[ERR] Failed to load image: %s", SDL_GetError());
+	if (imagePath.empty())
 		return;
-	}
 
-	// Create texture
-	texture = SDL_CreateTextureFromSurface(renderer, surface);
+	// Load from AssetsManager instead of manual IMG_Load
+	texture = AssetsManager::LoadTex(renderer, imagePath);
 	if (!texture)
 	{
-		SDL_Log("[ERR] Failed to create texture: %s", SDL_GetError());
-		SDL_DestroySurface(surface);
+		SDL_Log("[ERR] Failed to load texture: %s", imagePath.c_str());
 		return;
 	}
 
-	// Store texture dimensions
-	width = w ? w : surface->w;
-	height = h ? h : surface->h;
+	// Query texture width/height if not provided
+	float texW = 0;
+	float texH = 0;
 
-	SDL_DestroySurface(surface);
+	SDL_GetTextureSize(texture, &texW, &texH);
+
+	width = (w > 0) ? w : texW;
+	height = (h > 0) ? h : texH;
 }
 
 Entity::~Entity()
 {
-	if (texture)
+	/*if (texture)
 	{
 		SDL_DestroyTexture(texture);
 		texture = nullptr;
-	}
+	}*/
 }
 
 void Entity::Render()
@@ -56,7 +55,7 @@ void Entity::SetPosition(float newX, float newY)
 	y = newY;
 }
 
-void Entity::SetSize(int w, int h)
+void Entity::SetSize(float w, float h)
 {
 	width = w;
 	height = h;
@@ -69,7 +68,7 @@ void Entity::SetActive(bool state)
 
 SDL_FRect Entity::GetRect() const
 {
-	return SDL_FRect{ x, y, static_cast<float>(width), static_cast<float>(height) };
+	return SDL_FRect{ x, y, width, height };
 }
 
 void Entity::SetTexture(SDL_Texture* newTexture)

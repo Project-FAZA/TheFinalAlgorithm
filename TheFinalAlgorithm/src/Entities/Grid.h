@@ -1,0 +1,303 @@
+#pragma once
+#include "../Globals.h"
+#include <SDL3/SDL_events.h>
+#include "../Managers/UIManager.h"
+#include "../Managers/AssetsManager.h"
+#include "Entity.h"
+#include "Bullet.h"
+#include "Tower.h"
+#include "Towers/BasicTower.h"
+
+class Grid : public Entity
+{
+private:
+	Tower* grid[GRID_ROWS][GRID_COLS];
+	float cellSize = 50.0f;
+
+	int ghostCx = -1;
+	int ghostCy = -1;
+
+	int* selectedTab;
+
+	int baseHealth = 100;
+
+public:
+	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
+		: Entity(renderer, "background2.png", x, y), selectedTab(sT)
+	{
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				grid[i][j] = nullptr;
+			}
+		}
+
+		SetSize(cellSize * GRID_COLS, cellSize * GRID_ROWS);
+	}
+
+	~Grid()
+	{
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (grid[i][j]) delete grid[i][j];
+			}
+		}
+	}
+
+	// Converts pixel position to grid cell coordinates
+	void PixelsToCoord(float px, float py, int* cx, int* cy) const
+	{
+		if (!cx || !cy || px < x || py < y) return;
+
+		// Adjust for grid offset (x, y)
+		*cx = (int)((px - x) / cellSize);
+		*cy = (int)((py - y) / cellSize);
+	}
+
+	Tower* GetElement(int cx, int cy) const
+	{
+		if (cx < 0 || cx >= GRID_COLS || cy < 0 || cy >= GRID_ROWS)
+			return nullptr;
+
+		return grid[cy][cx];
+	}
+
+	void Centralize()
+	{
+		float width = cellSize * GRID_COLS;
+		float height = cellSize * GRID_ROWS;
+
+		x = (SCREEN_WIDTH - width) / 2;
+		y = (SCREEN_HEIGHT - height) / 2;
+	}
+
+	bool IsBase(int i, int j) const
+	{
+		int right = GRID_COLS - 1;
+		int thick = 2;
+		int arm = 2;
+
+		if (j >= right - thick + 1)
+			return true;
+
+		if (i < arm && j >= right - thick - 1)
+			return true;
+
+		if (i >= GRID_ROWS - arm && j >= right - thick - 1)
+			return true;
+
+		return false;
+	}
+
+	void ReduceHealth(int d) { baseHealth -= d; }
+
+	void HandleInput(SDL_Event& e) override
+	{
+		if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+		{
+			int cx = -1;
+			int cy = -1;
+
+			PixelsToCoord(e.button.x, e.button.y, &cx, &cy);
+
+
+			// Check bounds
+			if (cx < 0 || cy < 0 || cx >= GRID_COLS || cy >= GRID_ROWS)
+				return;
+
+			if (IsBase(cy, cx))
+			{
+				SDL_Log("[DEBUG] BASE DETECTED");
+				return;
+			}
+
+			if (IsPathway(cy, cx))
+			{
+				SDL_Log("[DEBUG] PATHWAY DETECTED");
+				return;
+			}
+
+			if (e.button.button == SDL_BUTTON_LEFT)
+			{
+				// Place tower if cell is empty
+				if (grid[cy][cx] == nullptr)
+				{
+					if (*selectedTab == 1)
+					{
+						grid[cy][cx] = new BasicTower(renderer,
+							x + cx * cellSize,
+							y + cy * cellSize,
+							cellSize,
+							cellSize);
+						SDL_Log("Placed BASIC tower at cell (%d, %d)", cx, cy);
+					}
+					else
+					{
+						/*grid[cy][cx] = new Tower(renderer,
+							x + cx * cellSize,
+							y + cy * cellSize,
+							cellSize,
+							cellSize);
+						SDL_Log("Placed tower at cell (%d, %d)", cx, cy);*/
+					}
+
+				}
+				else
+				{
+					SDL_Log("Cell (%d, %d) already occupied", cx, cy);
+				}
+			}
+			else if (e.button.button == SDL_BUTTON_RIGHT)
+			{
+				if (grid[cy][cx] != nullptr)
+				{
+					delete grid[cy][cx];
+					grid[cy][cx] = nullptr;
+
+					SDL_Log("Deleted tower at cell (%d, %d)", cx, cy);
+				}
+				else
+				{
+					SDL_Log("Cell (%d, %d) already empty", cx, cy);
+				}
+			}
+		}
+		else if (e.type == SDL_EVENT_MOUSE_MOTION)
+		{
+			PixelsToCoord(e.button.x, e.button.y, &ghostCx, &ghostCy);
+		}
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (grid[i][j])
+					grid[i][j]->HandleInput(e);
+			}
+		}
+	}
+
+	void Update() override
+	{
+		// Example: update all towers
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (grid[i][j])
+					grid[i][j]->Update();
+			}
+		}
+	}
+
+	void Render() override
+	{
+		Entity::Render();
+
+		if (ghostCx >= 0 && ghostCy >= 0 && ghostCx < GRID_COLS && ghostCy < GRID_ROWS)
+		{
+			static SDL_Color grey = { 200, 200, 200, 255 };
+
+			UIManager::DrawSquare(renderer,
+				x + ghostCx * cellSize,
+				y + ghostCy * cellSize,
+				x + ghostCx * cellSize + cellSize,
+				y + ghostCy * cellSize + cellSize, grey);
+		}
+
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (grid[i][j])
+					grid[i][j]->Render();
+			}
+		}
+
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		DrawBase();
+		DrawPathway();
+		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 50);
+
+		// Draw vertical lines
+		for (int col = 0; col <= GRID_COLS; col++)
+		{
+			float screenX = x + col * cellSize;
+
+			// (x1, y) to (x1, y + d)
+			SDL_RenderLine(renderer,
+				screenX, y,
+				screenX, y + GRID_ROWS * cellSize);
+		}
+
+		// Draw horizontal lines
+		for (int row = 0; row <= GRID_ROWS; row++)
+		{
+			float screenY = y + row * cellSize;
+
+			// (x, y1) to (x + d, y1)
+			SDL_RenderLine(renderer,
+				x, screenY,
+				x + GRID_COLS * cellSize, screenY);
+		}
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+	}
+
+	void DrawBase()
+	{
+		SDL_Color baseColor = { 0, 200, 0, 75 };
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (IsBase(i, j))
+				{
+					float x1 = x + j * cellSize;
+					float y1 = y + i * cellSize;
+					float x2 = x1 + cellSize;
+					float y2 = y1 + cellSize;
+					UIManager::DrawSquare(renderer, x1, y1, x2, y2, baseColor);
+				}
+			}
+		}
+	}
+
+	bool IsPathway(int i, int j) const
+	{
+		int upperArmEnd = 1;
+		int pathThickness = 6;
+
+		// Pathway starts right below the upper arm
+		if (i >= upperArmEnd + 1 && i <= upperArmEnd + pathThickness)
+		{
+			return !IsBase(i, j);
+		}
+
+		return false;
+	}
+
+	void DrawPathway()
+	{
+		SDL_Color pathColor = { 255, 0, 0, 75 };  // Red with transparency
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (IsPathway(i, j))
+				{
+					float x1 = x + j * cellSize;
+					float y1 = y + i * cellSize;
+					float x2 = x1 + cellSize;
+					float y2 = y1 + cellSize;
+					UIManager::DrawSquare(renderer, x1, y1, x2, y2, pathColor);
+				}
+			}
+		}
+	}
+};
