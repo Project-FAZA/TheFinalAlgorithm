@@ -34,6 +34,7 @@
     <ClInclude Include="src\DataStructures\EnemyNode.h" />
     <ClInclude Include="src\DataStructures\EnemyQueue.h" />
     <ClInclude Include="src\DataStructures\EnemyWave.h" />
+    <ClInclude Include="src\DataStructures\SettingsStack.h" />
     <ClInclude Include="src\Entities\Bullet.h" />
     <ClInclude Include="src\Entities\Enemies\BasicEnemy.h" />
     <ClInclude Include="src\Entities\Enemy.h" />

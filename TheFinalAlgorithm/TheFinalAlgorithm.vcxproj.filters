@@ -104,5 +104,8 @@
     <ClInclude Include="src\Cooldown\Cooldown.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\DataStructures\SettingsStack.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
