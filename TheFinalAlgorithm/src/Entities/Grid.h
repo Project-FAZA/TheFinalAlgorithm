@@ -114,6 +114,12 @@ public:
 				return;
 			}
 
+			if (IsPathway(cy, cx))
+			{
+				SDL_Log("[DEBUG] PATHWAY DETECTED");
+				return;
+			}
+
 			if (e.button.button == SDL_BUTTON_LEFT)
 			{
 				// Place tower if cell is empty
@@ -130,12 +136,12 @@ public:
 					}
 					else
 					{
-						grid[cy][cx] = new Tower(renderer,
+						/*grid[cy][cx] = new Tower(renderer,
 							x + cx * cellSize,
 							y + cy * cellSize,
 							cellSize,
 							cellSize);
-						SDL_Log("Placed tower at cell (%d, %d)", cx, cy);
+						SDL_Log("Placed tower at cell (%d, %d)", cx, cy);*/
 					}
 
 				}
@@ -214,6 +220,7 @@ public:
 
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 		DrawBase();
+		DrawPathway();
 		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 50);
 
 		// Draw vertical lines
@@ -256,6 +263,40 @@ public:
 					float x2 = x1 + cellSize;
 					float y2 = y1 + cellSize;
 					UIManager::DrawSquare(renderer, x1, y1, x2, y2, baseColor);
+				}
+			}
+		}
+	}
+
+	bool IsPathway(int i, int j) const
+	{
+		int upperArmEnd = 1;
+		int pathThickness = 6;
+
+		// Pathway starts right below the upper arm
+		if (i >= upperArmEnd + 1 && i <= upperArmEnd + pathThickness)
+		{
+			return !IsBase(i, j);
+		}
+
+		return false;
+	}
+
+	void DrawPathway()
+	{
+		SDL_Color pathColor = { 255, 0, 0, 100 };  // Red with transparency
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (IsPathway(i, j))
+				{
+					float x1 = x + j * cellSize;
+					float y1 = y + i * cellSize;
+					float x2 = x1 + cellSize;
+					float y2 = y1 + cellSize;
+					UIManager::DrawSquare(renderer, x1, y1, x2, y2, pathColor);
 				}
 			}
 		}
