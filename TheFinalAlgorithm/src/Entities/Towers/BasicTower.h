@@ -14,9 +14,8 @@ public:
 
 	void Render() override;
 
-	void Shoot(float tx, float ty);
-
 	TowerType GetType() const override;
 
-	void FindTarget(float* tx, float* ty);
+	bool TryFindTarget() override;
+	void Attack() override;
 };

@@ -3,6 +3,7 @@
 #include "Entity.h"
 #include "Bullet.h"
 #include <iostream>
+#include "../Cooldown/Cooldown.h"
 
 enum class TowerType
 {
@@ -16,9 +17,12 @@ class Tower : public Entity
 {
 protected:
 	int health = 100;
+	Cooldown cooldown;
+
+	float tx, ty;
 
 public:
-	Tower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0) : Entity(renderer, "Square.png", x, y, w, h)
+	Tower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "Square.png", x, y, w, h), cooldown(maxCooldown), tx(-1), ty(-1)
 	{
 	}
 
@@ -27,6 +31,16 @@ public:
 	void Update() override
 	{
 		if (health == 0) std::cout << health;
+
+		cooldown.Update(Game::deltaTime);
+
+		if (cooldown.Pending()) return;
+
+		if (TryFindTarget())
+		{
+			Attack();
+			cooldown.Activate();
+		}
 	}
 
 	void Render() override
@@ -35,4 +49,7 @@ public:
 	}
 
 	virtual TowerType GetType() const { return TowerType::NONE; }
+
+	virtual bool TryFindTarget() = 0;
+	virtual void Attack() = 0;
 };

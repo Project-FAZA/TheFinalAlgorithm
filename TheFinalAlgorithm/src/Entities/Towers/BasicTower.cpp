@@ -11,7 +11,7 @@ BasicTower::BasicTower(SDL_Renderer* renderer, float x, float y, float w, float 
 
 void BasicTower::HandleInput(SDL_Event& e)
 {
-	if (e.type == SDL_EVENT_KEY_DOWN)
+	/*if (e.type == SDL_EVENT_KEY_DOWN)
 	{
 		if (e.key.scancode == SDL_SCANCODE_RETURN)
 		{
@@ -20,7 +20,7 @@ void BasicTower::HandleInput(SDL_Event& e)
 			FindTarget(&tx, &ty);
 			Shoot(tx, ty);
 		}
-	}
+	}*/
 }
 
 void BasicTower::Update()
@@ -33,19 +33,29 @@ void BasicTower::Render()
 	Tower::Render();
 }
 
-void BasicTower::Shoot(float tx, float ty)
+void BasicTower::Attack()
 {
 	new Bullet(renderer, x, y, tx, ty, 500);
 }
 
 TowerType BasicTower::GetType() const { return TowerType::BASIC; }
 
-void BasicTower::FindTarget(float* tx, float* ty)
+bool BasicTower::TryFindTarget()
 {
-	Enemy* e = PlayState::instance->GetAllEnemies()[0];
+	auto& enemies = PlayState::instance->GetAllEnemies();
 
-	if (!e) return;
+	// Check if vector is empty first
+	if (enemies.empty())
+	{
+		return false;
+	}
 
-	*tx = e->GetX() + (e->GetWidth() / 2.0);
-	*ty = e->GetY() + (e->GetHeight() / 2.0);
+	Enemy* e = enemies[0];
+
+	if (!e) return false;
+
+	tx = e->GetX() + (e->GetWidth() / 2.0);
+	ty = e->GetY() + (e->GetHeight() / 2.0);
+
+	return true;
 }
