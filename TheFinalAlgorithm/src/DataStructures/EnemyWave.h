@@ -3,7 +3,9 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include "SDL3/SDL.h"
 #include "../Entities/Enemy.h"
+#include "../Entities//Enemies//BasicEnemy.h"
 #include "EnemyQueue.h"
 
 /*
@@ -20,6 +22,7 @@ class EnemyWave
 private:
 	std::vector<Enemy*> enemies;  // Heap storage for active enemies
 	EnemyQueue* enemiesToSpawn;    // Custom queue for enemies waiting to spawn
+	SDL_Renderer* renderer;
 	int round = 1;
 
 	// Heap operations
@@ -73,7 +76,7 @@ private:
 
 public:
 	// Constructor
-	EnemyWave()
+	EnemyWave(SDL_Renderer* r) : renderer(r)
 	{
 		enemiesToSpawn = new EnemyQueue();
 	}
@@ -231,7 +234,7 @@ public:
 		// Generate enemies and add to spawn queue
 		for (int i = 0; i < easyCount; ++i)
 		{
-			// AddEnemyToSpawn(new EasyEnemy(round));  // Assuming Enemy subclasses
+			AddEnemyToSpawn(new BasicEnemy(renderer, 0, 300, 50, 50));  // Assuming Enemy subclasses
 		}
 		for (int i = 0; i < mediumCount; ++i)
 		{

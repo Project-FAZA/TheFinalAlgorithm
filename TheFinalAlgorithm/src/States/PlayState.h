@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "./State.h"
+#include "../Cooldown/Cooldown.h"
 #include "../Entities/Grid.h"
 #include "../Entities/TowerSelectionTab.h"
 #include "../DataStructures/EnemyWave.h"
@@ -24,6 +25,8 @@ private:
 
 	std::vector<Bullet*> bullets;
 	EnemyWave* enemyWave;
+
+	Cooldown spawnCooldown;
 public:
 	PlayState(Game* g);
 	~PlayState();

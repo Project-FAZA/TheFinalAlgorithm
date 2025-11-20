@@ -12,21 +12,17 @@
 
 PlayState* PlayState::instance = nullptr;
 
-BasicEnemy* enemy;
-
-PlayState::PlayState(Game* g) : State(g)
+PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
 {
 	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
 	gridEntity->Centralize();
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
-	enemy = new BasicEnemy(this->game->GetRenderer(), 0, 500, 50, 50);
 
-	enemyWave = new EnemyWave();
+	enemyWave = new EnemyWave(this->game->GetRenderer());
 
 	// Testing
-	enemyWave->AddEnemyToSpawn(enemy);
-	enemyWave->SpawnEnemy();
+	enemyWave->GenerateEnemies();
 
 	instance = this;
 }
@@ -50,6 +46,15 @@ void PlayState::HandleInput(SDL_Event& e)
 void PlayState::Update()
 {
 	gridEntity->Update();
+
+	spawnCooldown.Update(this->game->deltaTime);
+	if (enemyWave->HasEnemiesToSpawn() && !spawnCooldown.Pending())
+	{
+		enemyWave->SpawnEnemy();
+		spawnCooldown.Activate();
+	}
+
+	if (enemyWave->Empty()) enemyWave->NextRound();
 
 	enemyWave->UpdateAll();
 	// Update all bullets and remove destroyed ones
