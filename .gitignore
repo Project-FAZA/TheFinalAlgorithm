@@ -16,4 +16,4 @@ Release/
 # Others
 *.log
 *.tlog
-*.vcxproj*
+*.vcxproj.user
