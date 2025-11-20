@@ -44,18 +44,44 @@ bool BasicTower::TryFindTarget()
 {
 	auto& enemies = PlayState::instance->GetAllEnemies();
 
-	// Check if vector is empty first
 	if (enemies.empty())
 	{
 		return false;
 	}
 
-	Enemy* e = enemies[0];
+	float minDist = std::numeric_limits<float>::max();
+	Enemy* closestEnemy = nullptr;
 
-	if (!e) return false;
+	float towerCenterX = x + (width / 2.0f);
+	float towerCenterY = y + (height / 2.0f);
 
-	tx = e->GetX() + (e->GetWidth() / 2.0);
-	ty = e->GetY() + (e->GetHeight() / 2.0);
+	for (int i = 0; i < enemies.size(); i++)
+	{
+		Enemy* enemy = enemies[i];
 
-	return true;
+		if (!enemy || !enemy->IsActive()) continue;
+
+		float enemyCenterX = enemy->GetX() + (enemy->GetWidth() / 2.0f);
+		float enemyCenterY = enemy->GetY() + (enemy->GetHeight() / 2.0f);
+
+		float dx = enemyCenterX - towerCenterX;
+		float dy = enemyCenterY - towerCenterY;
+		float dist = std::sqrt(dx * dx + dy * dy);
+
+		if (dist < minDist)
+		{
+			minDist = dist;
+			closestEnemy = enemy;
+		}
+	}
+
+	// If we found a valid target
+	if (closestEnemy)
+	{
+		tx = closestEnemy->GetX() + (closestEnemy->GetWidth() / 2.0f);
+		ty = closestEnemy->GetY() + (closestEnemy->GetHeight() / 2.0f);
+		return true;
+	}
+
+	return false;
 }
