@@ -22,7 +22,7 @@ protected:
 	float tx, ty;
 
 public:
-	Tower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "Square.png", x, y, w, h), cooldown(maxCooldown), tx(-1), ty(-1)
+	Tower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "ex.png", x, y, w, h), cooldown(maxCooldown), tx(-1), ty(-1)
 	{
 	}
 

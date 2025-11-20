@@ -2,6 +2,9 @@
 
 #include <iostream>
 #include "Entity.h"
+#include "../Cooldown/Cooldown.h"
+#include "Bullet.h"
+#include <vector>
 
 enum class EnemyType
 {
@@ -15,9 +18,10 @@ class Enemy : public Entity
 {
 protected:
 	int health = 100;
+	Cooldown cooldown;
 
 public:
-	Enemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0) : Entity(renderer, "Square.png", x, y, w, h)
+	Enemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "e1.png", x, y, w, h), cooldown(maxCooldown)
 	{
 	}
 
@@ -25,6 +29,9 @@ public:
 
 	void Update() override
 	{
+		cooldown.Update(Game::deltaTime);
+
+		if (cooldown.Pending()) return;
 		if (health <= 0) Die();
 	}
 
