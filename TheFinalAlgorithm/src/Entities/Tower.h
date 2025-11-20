@@ -1,18 +1,55 @@
 #pragma once
+#include <vector>
 #include "Entity.h"
-#include<iostream>
-using namespace std;
-class Tower : public Entity{
+#include "Bullet.h"
+#include <iostream>
+#include "../Cooldown/Cooldown.h"
 
-	public:
-		Tower(SDL_Renderer* renderer, float x, float y, int w = 0, int h = 0) : Entity( renderer, "Assets/Images/lol.bmp", x, y, w, h) {
+enum class TowerType
+{
+	NONE,
+	BASIC,
+	ADVANCED,
+	SNIPER
+};
 
-	}
-	
-	void Update() {
-		if (health == 0) cout << health;
-	}
+class Tower : public Entity
+{
 protected:
 	int health = 100;
+	Cooldown cooldown;
 
+	float tx, ty;
+
+public:
+	Tower(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "ex.png", x, y, w, h), cooldown(maxCooldown), tx(-1), ty(-1)
+	{
+	}
+
+	virtual ~Tower() = default;
+
+	void Update() override
+	{
+		if (health == 0) std::cout << health;
+
+		cooldown.Update(Game::deltaTime);
+
+		if (cooldown.Pending()) return;
+
+		if (TryFindTarget())
+		{
+			Attack();
+			cooldown.Activate();
+		}
+	}
+
+	void Render() override
+	{
+		Entity::Render();
+	}
+
+	virtual TowerType GetType() const { return TowerType::NONE; }
+
+	virtual bool TryFindTarget() = 0;
+	virtual void Attack() = 0;
 };
