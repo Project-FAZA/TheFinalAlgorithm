@@ -75,12 +75,14 @@ void Game::Update()
 
 void Game::Render()
 {
+
 	SDL_SetRenderDrawColor(renderer, 3, 0, 15, 255);
 	SDL_RenderClear(renderer);
 
+	currentState->Render();
+
 	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
 	SDL_RenderDebugText(renderer, 50, 50, std::to_string(fps).c_str());
-	currentState->Render();
 
 	SDL_RenderPresent(renderer);
 }
