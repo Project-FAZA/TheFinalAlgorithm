@@ -119,11 +119,9 @@ void PlayState::DeleteAllBullets()
 	SDL_Log("[CLEANUP] Cleared %d bullets.", n);
 }
 
-std::vector<Enemy*> PlayState::GetAllEnemies()
+const std::vector<Enemy*>& PlayState::GetAllEnemies() const
 {
-	std::vector<Enemy*> enemies;
-	enemies.push_back(enemy);
-	return enemies;
+	return enemyWave->GetAllEnemies();
 }
 
 void PlayState::CheckBulletCollisions()

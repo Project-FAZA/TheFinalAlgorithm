@@ -38,7 +38,7 @@ public:
 	void RenderAllBullets();
 	void DeleteAllBullets();
 
-	std::vector<Enemy*> GetAllEnemies();
+	const std::vector<Enemy*>& GetAllEnemies() const;
 
 	void CheckBulletCollisions();
 

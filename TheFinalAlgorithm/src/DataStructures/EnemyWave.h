@@ -115,6 +115,11 @@ public:
 		return enemies[0];  // Top of heap is strongest enemy
 	}
 
+	const std::vector<Enemy*>& GetAllEnemies() const
+	{
+		return enemies;
+	}
+
 	void Push(Enemy* enemy)
 	{
 		enemies.push_back(enemy);
