@@ -30,6 +30,7 @@
     <ClCompile Include="src\States\SettingsState.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Cooldown\Cooldown.h" />
     <ClInclude Include="src\DataStructures\EnemyNode.h" />
     <ClInclude Include="src\DataStructures\EnemyQueue.h" />
     <ClInclude Include="src\DataStructures\EnemyWave.h" />

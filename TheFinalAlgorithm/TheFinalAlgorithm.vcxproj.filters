@@ -101,5 +101,8 @@
     <ClInclude Include="src\DataStructures\EnemyNode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\Cooldown\Cooldown.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
