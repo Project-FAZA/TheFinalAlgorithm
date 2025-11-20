@@ -1,5 +1,6 @@
 #include "MenuState.h"
 #include "PlayState.h"
+#include "CreditState.h"
 #include "../Game/Game.h"
 #include "SettingsState.h"
 #include <iostream>
@@ -39,6 +40,10 @@ void MenuState::HandleInput(SDL_Event& e)
 			else if (selected == 1)
 			{
 				this->game->ChangeState(new SettingsState(this->game));
+			}
+			else if (selected == 2)
+			{
+				this->game->ChangeState(new CreditState(this->game));
 			}
 			else if (selected == 3)
 			{
