@@ -300,4 +300,16 @@ public:
 			}
 		}
 	}
+
+	void GetPathwayYRange(float& minY, float& maxY) const
+	{
+		int upperArmEnd = 1;
+		int pathThickness = 6;
+
+		float pathwayStartRow = upperArmEnd + 1;
+		float pathwayEndRow = upperArmEnd + pathThickness;
+
+		minY = y + pathwayStartRow * cellSize;
+		maxY = y + pathwayEndRow * cellSize;
+	}
 };

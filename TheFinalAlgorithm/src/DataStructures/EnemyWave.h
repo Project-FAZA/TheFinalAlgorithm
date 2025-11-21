@@ -25,6 +25,8 @@ private:
 	SDL_Renderer* renderer;
 	int round = 1;
 
+	float upY, downY;
+
 	// Heap operations
 	void HeapifyUp(int index)
 	{
@@ -76,7 +78,7 @@ private:
 
 public:
 	// Constructor
-	EnemyWave(SDL_Renderer* r) : renderer(r)
+	EnemyWave(SDL_Renderer* r, float uY, float dY) : renderer(r), upY(uY), downY(dY)
 	{
 		enemiesToSpawn = new EnemyQueue();
 	}
@@ -234,7 +236,9 @@ public:
 		// Generate enemies and add to spawn queue
 		for (int i = 0; i < easyCount; ++i)
 		{
-			AddEnemyToSpawn(new BasicEnemy(renderer, 0, 300, 50, 50));  // Assuming Enemy subclasses
+			float spawnY = upY + rand() % (int)(downY - upY + 1);
+
+			AddEnemyToSpawn(new BasicEnemy(renderer, -50, spawnY, 50, 50));  // Assuming Enemy subclasses
 		}
 		for (int i = 0; i < mediumCount; ++i)
 		{
