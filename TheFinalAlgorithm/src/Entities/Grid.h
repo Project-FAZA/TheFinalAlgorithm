@@ -8,6 +8,7 @@
 #include "Tower.h"
 #include "Towers/BasicTower.h"
 #include "Towers/AdvancedTower.h"
+#include "Towers/SniperTower.h"
 
 class Grid : public Entity
 {
@@ -143,6 +144,15 @@ public:
 							cellSize,
 							cellSize);
 						SDL_Log("Placed ADVANCED tower at cell (%d, %d)", cx, cy);
+					}
+					else if (*selectedTab == 2)
+					{
+						grid[cy][cx] = new SniperTower(renderer,
+							x + cx * cellSize,
+							y + cy * cellSize,
+							cellSize,
+							cellSize);
+						SDL_Log("Placed SNIPER tower at cell (%d, %d)", cx, cy);
 					}
 
 				}
