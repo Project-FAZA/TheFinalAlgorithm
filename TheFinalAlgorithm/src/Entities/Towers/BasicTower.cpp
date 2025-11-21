@@ -35,7 +35,7 @@ void BasicTower::Render()
 
 void BasicTower::Attack()
 {
-	new Bullet(renderer, x, y, tx, ty, 500);
+	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 500);
 }
 
 TowerType BasicTower::GetType() const { return TowerType::BASIC; }
