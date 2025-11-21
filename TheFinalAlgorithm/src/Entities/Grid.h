@@ -232,7 +232,7 @@ public:
 		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 		DrawBase();
 		DrawPathway();
-		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 50);
+		SDL_SetRenderDrawColor(renderer, 200, 200, 200, 20);
 
 		// Draw vertical lines
 		for (int col = 0; col <= GRID_COLS; col++)

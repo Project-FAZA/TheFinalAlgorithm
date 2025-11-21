@@ -45,7 +45,11 @@
     <ClCompile Include="src\States\CreditState.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+<<<<<<< Updated upstream
     <ClCompile Include="src\Entities\Towers\AdvancedTower.cpp">
+=======
+    <ClCompile Include="src\Entities\Towers\SniperTower.cpp">
+>>>>>>> Stashed changes
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -116,7 +120,11 @@
     <ClInclude Include="src\States\CreditState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+<<<<<<< Updated upstream
     <ClInclude Include="src\Entities\Towers\AdvancedTower.h">
+=======
+    <ClInclude Include="src\Entities\Towers\SniperTower.h">
+>>>>>>> Stashed changes
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

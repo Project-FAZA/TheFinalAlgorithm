@@ -23,6 +23,7 @@
     <ClCompile Include="src\Entities\Entity.cpp" />
     <ClCompile Include="src\Entities\Towers\AdvancedTower.cpp" />
     <ClCompile Include="src\Entities\Towers\BasicTower.cpp" />
+    <ClCompile Include="src\Entities\Towers\SniperTower.cpp" />
     <ClCompile Include="src\Game\Game.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Managers\AssetsManager.cpp" />
@@ -46,6 +47,7 @@
     <ClInclude Include="src\Entities\TowerSelectionTab.h" />
     <ClInclude Include="src\Entities\Towers\AdvancedTower.h" />
     <ClInclude Include="src\Entities\Towers\BasicTower.h" />
+    <ClInclude Include="src\Entities\Towers\SniperTower.h" />
     <ClInclude Include="src\Game\Game.h" />
     <ClInclude Include="src\Globals.h" />
     <ClInclude Include="src\Managers\AssetsManager.h" />
