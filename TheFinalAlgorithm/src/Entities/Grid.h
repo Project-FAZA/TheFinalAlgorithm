@@ -7,6 +7,7 @@
 #include "Bullet.h"
 #include "Tower.h"
 #include "Towers/BasicTower.h"
+#include "Towers/AdvancedTower.h"
 
 class Grid : public Entity
 {
@@ -125,7 +126,7 @@ public:
 				// Place tower if cell is empty
 				if (grid[cy][cx] == nullptr)
 				{
-					if (*selectedTab == 1)
+					if (*selectedTab == 0)
 					{
 						grid[cy][cx] = new BasicTower(renderer,
 							x + cx * cellSize,
@@ -134,14 +135,14 @@ public:
 							cellSize);
 						SDL_Log("Placed BASIC tower at cell (%d, %d)", cx, cy);
 					}
-					else
+					else if (*selectedTab == 1)
 					{
-						/*grid[cy][cx] = new Tower(renderer,
+						grid[cy][cx] = new AdvancedTower(renderer,
 							x + cx * cellSize,
 							y + cy * cellSize,
 							cellSize,
 							cellSize);
-						SDL_Log("Placed tower at cell (%d, %d)", cx, cy);*/
+						SDL_Log("Placed ADVANCED tower at cell (%d, %d)", cx, cy);
 					}
 
 				}

@@ -133,6 +133,11 @@ const std::vector<Enemy*>& PlayState::GetAllEnemies() const
 	return enemyWave->GetAllEnemies();
 }
 
+const Enemy* PlayState::GetStrongestEnemy() const
+{
+	return enemyWave->GetStrongest();
+}
+
 void PlayState::CheckBulletCollisions()
 {
 	float x = gridEntity->GetX();

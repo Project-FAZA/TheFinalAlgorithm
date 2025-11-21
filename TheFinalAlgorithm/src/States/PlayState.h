@@ -42,6 +42,7 @@ public:
 	void DeleteAllBullets();
 
 	const std::vector<Enemy*>& GetAllEnemies() const;
+	const Enemy* GetStrongestEnemy() const;
 
 	void CheckBulletCollisions();
 	void CheckEnemyCollisions();
