@@ -29,10 +29,11 @@ public:
 
 	void Update() override
 	{
+		if (health <= 0) Die();
+
 		cooldown.Update(Game::deltaTime);
 
 		if (cooldown.Pending()) return;
-		if (health <= 0) Die();
 	}
 
 	void Render()
