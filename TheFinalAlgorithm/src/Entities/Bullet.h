@@ -1,5 +1,4 @@
 #pragma once
-
 #include <cmath>
 #include <SDL3/SDL_render.h>
 #include "../Game/Game.h"

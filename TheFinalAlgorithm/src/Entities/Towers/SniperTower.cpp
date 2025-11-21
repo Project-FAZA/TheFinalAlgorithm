@@ -35,7 +35,7 @@ void SniperTower::Render()
 
 void SniperTower::Attack()
 {
-	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 500);
+	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 500, 50);
 }
 
 TowerType SniperTower::GetType() const { return TowerType::SNIPER; }
