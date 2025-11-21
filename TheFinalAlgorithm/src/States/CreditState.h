@@ -6,10 +6,10 @@
 
 class CreditState : public State
 {
-	 private:
-   float scrollY;
-     float scrollSpeed;
-     bool isScrolling;
+private:
+	float scrollY;
+	float scrollSpeed;
+	bool isScrolling;
 public:
 	CreditState(Game* game) : State(game), scrollY(0), scrollSpeed(50.0f), isScrolling(true) {};
 
