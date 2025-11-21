@@ -5,7 +5,7 @@
 #include "../../States/PlayState.h"
 
 BasicTower::BasicTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h)
+	: Tower(renderer, x, y, w, h, 3, "ex.png")
 {
 }
 
