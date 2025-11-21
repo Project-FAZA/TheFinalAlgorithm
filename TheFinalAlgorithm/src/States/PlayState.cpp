@@ -64,6 +64,7 @@ void PlayState::Update()
 	UpdateAllBullets();
 
 	CheckBulletCollisions();
+	CheckEnemyCollisions();
 
 	tst->Update();
 }
@@ -180,6 +181,47 @@ void PlayState::CheckBulletCollisions()
 					}
 				}
 			}
+		}
+	}
+}
+
+void PlayState::CheckEnemyCollisions()
+{
+	float x = gridEntity->GetX();
+	float y = gridEntity->GetY();
+
+	for (auto* enemy : GetAllEnemies())
+	{
+		if (!enemy || !enemy->IsActive()) continue;
+
+		SDL_FRect enemyRect = enemy->GetRect();
+
+		for (int i = 0; i < GRID_ROWS; i++)
+		{
+			bool toBreak = false;
+			for (int j = 0; j < GRID_COLS; j++)
+			{
+				if (!gridEntity->IsBase(i, j)) continue;
+
+				SDL_FRect baseRect;
+				baseRect.x = x + j * cellSize;
+				baseRect.y = y + i * cellSize;
+				baseRect.w = cellSize;
+				baseRect.h = cellSize;
+
+				if (SDL_HasRectIntersectionFloat(&enemyRect, &baseRect))
+				{
+					SDL_Log("[DEBUG] Enemy collided with base -> Base damaged");
+
+					gridEntity->ReduceHealth(10);   // base takes damage
+					enemy->SetActive(false);        // enemy dies on impact (optional)
+
+					toBreak = true;
+					break;
+				}
+			}
+
+			if (toBreak) break;
 		}
 	}
 }

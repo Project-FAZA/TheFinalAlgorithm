@@ -44,6 +44,7 @@ public:
 	const std::vector<Enemy*>& GetAllEnemies() const;
 
 	void CheckBulletCollisions();
+	void CheckEnemyCollisions();
 
 	static PlayState* instance;
 };
