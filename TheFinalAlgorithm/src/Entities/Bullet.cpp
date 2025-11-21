@@ -1,10 +1,12 @@
 #include "Bullet.h"
 #include "../States/PlayState.h"
 
-Bullet::Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, bool f)
+Bullet::Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, int dmg, bool f)
 	: Entity(renderer, "b1.png", x, y, 10, 10)
 {
 	friendly = f;
+	damage = dmg;
+
 	float vx = tx - x;
 	float vy = ty - y;
 	float len = std::sqrt(vx * vx + vy * vy);

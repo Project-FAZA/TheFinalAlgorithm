@@ -158,7 +158,7 @@ void PlayState::CheckBulletCollisions()
 				{
 
 					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
-					enemy->TakeDamage(10);
+					enemy->TakeDamage(bullet->damage);
 					bullet->SetActive(false);
 				}
 			}
@@ -180,7 +180,7 @@ void PlayState::CheckBulletCollisions()
 
 					if (SDL_HasRectIntersectionFloat(&bRect, &baseRect))
 					{
-						gridEntity->ReduceHealth(10); // example: reduce 10 damage
+						gridEntity->ReduceHealth(bullet->damage); // example: reduce 10 damage
 						SDL_Log("[DEBUG] Bullet hit base -> Damage reduced");
 						bullet->SetActive(false);
 					}

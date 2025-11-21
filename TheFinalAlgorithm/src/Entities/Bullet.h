@@ -13,9 +13,10 @@ private:
 	float speed = 0;
 
 public:
+	int damage;
 	bool friendly;
 
-	Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, bool f = true);
+	Bullet(SDL_Renderer* renderer, float x, float y, float tx, float ty, float s, int dmg = 10, bool f = true);
 
 	void Update() override;
 };
