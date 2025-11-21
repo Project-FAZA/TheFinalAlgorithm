@@ -25,6 +25,7 @@
     <ClCompile Include="src\Game\Game.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Managers\AssetsManager.cpp" />
+    <ClCompile Include="src\States\CreditState.cpp" />
     <ClCompile Include="src\States\MenuState.cpp" />
     <ClCompile Include="src\States\PlayState.cpp" />
     <ClCompile Include="src\States\SettingsState.cpp" />
@@ -47,6 +48,7 @@
     <ClInclude Include="src\Globals.h" />
     <ClInclude Include="src\Managers\AssetsManager.h" />
     <ClInclude Include="src\Managers\UIManager.h" />
+    <ClInclude Include="src\States\CreditState.h" />
     <ClInclude Include="src\States\MenuState.h" />
     <ClInclude Include="src\States\PlayState.h" />
     <ClInclude Include="src\States\State.h" />
