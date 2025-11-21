@@ -3,6 +3,7 @@
 #include "../Managers/AssetsManager.h"
 #include "../Managers/UIManager.h"
 #include <iostream>
+#include "MenuState.h"
 
 #include "../Globals.h"
 
@@ -16,7 +17,11 @@
 
 void CreditState::HandleInput(SDL_Event& e)
 {
-    
+    if (e.type == SDL_EVENT_KEY_DOWN) {
+        if (e.key.key == SDLK_ESCAPE ) {
+            this->game->ChangeState(new MenuState(this->game));
+        }
+    }
 }
 
 void CreditState::Update()
