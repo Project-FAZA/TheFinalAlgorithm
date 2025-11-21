@@ -31,8 +31,10 @@ bool AdvancedTower::TryFindTarget()
 
 	if (enemy == nullptr) return false;
 
-	tx = enemy->GetX();
-	ty = enemy->GetY();
+	tx = enemy->GetX() + enemy->GetWidth() / 2.0f;
+	ty = enemy->GetY() + enemy->GetHeight() / 2.0f;
+
+	return true;
 }
 
 void AdvancedTower::Attack()
