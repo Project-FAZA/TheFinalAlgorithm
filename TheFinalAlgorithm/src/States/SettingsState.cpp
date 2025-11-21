@@ -13,5 +13,5 @@ void SettingsState::Render()
 
 	SDL_Color c = { 255, 255, 255, 255 };
 
-	UIManager::DrawText(this->game->GetRenderer(), font, "Resolution :", c, 50, 200);
+	UIManager::DrawText(this->game->GetRenderer(), font, "Resolution : 1920 X 1080", c, 50, 200);
 }
