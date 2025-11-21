@@ -23,7 +23,7 @@ private:
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
-		: Entity(renderer, "background2.png", x, y), selectedTab(sT)
+		: Entity(renderer, "bg2.png", x, y), selectedTab(sT)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
