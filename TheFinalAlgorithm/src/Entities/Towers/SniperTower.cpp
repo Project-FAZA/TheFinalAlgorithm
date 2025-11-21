@@ -5,7 +5,7 @@
 #include "../../States/PlayState.h"
 
 SniperTower::SniperTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h, 3, "ex.png")
+	: Tower(renderer, x, y, w, h, 3, "sniper1.png")
 {
 }
 

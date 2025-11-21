@@ -2,7 +2,7 @@
 #include "../../States/PlayState.h"
 
 AdvancedTower::AdvancedTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h, 3, "ex.png")
+	: Tower(renderer, x, y, w, h, 3, "advanced1.png")
 {
 }
 
