@@ -11,7 +11,8 @@ enum class TowerType
 	NONE,
 	BASIC,
 	ADVANCED,
-	SNIPER
+	SNIPER,
+	BOMB
 };
 
 class Tower : public Entity

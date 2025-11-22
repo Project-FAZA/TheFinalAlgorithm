@@ -9,6 +9,7 @@
 #include "Towers/BasicTower.h"
 #include "Towers/AdvancedTower.h"
 #include "Towers/SniperTower.h"
+#include "Towers/BombTower.h"
 
 class Grid : public Entity
 {
@@ -116,9 +117,21 @@ public:
 				return;
 			}
 
-			if (IsPathway(cy, cx))
+			if (IsPathway(cy, cx) && e.button.button == SDL_BUTTON_LEFT)
 			{
-				SDL_Log("[DEBUG] PATHWAY DETECTED");
+				if (*selectedTab == 3)
+				{
+					grid[cy][cx] = new BombTower(renderer,
+						x + cx * cellSize,
+						y + cy * cellSize,
+						cellSize,
+						cellSize);
+					SDL_Log("Placed BOMB tower at cell (%d, %d)", cx, cy);
+				}
+				else
+				{
+					SDL_Log("[DEBUG] PATHWAY DETECTED");
+				}
 				return;
 			}
 
@@ -154,7 +167,6 @@ public:
 							cellSize);
 						SDL_Log("Placed SNIPER tower at cell (%d, %d)", cx, cy);
 					}
-
 				}
 				else
 				{
@@ -199,7 +211,15 @@ public:
 			for (int j = 0; j < GRID_COLS; j++)
 			{
 				if (grid[i][j])
-					grid[i][j]->Update();
+				{
+					if (!grid[i][j]->IsActive())
+					{
+						delete grid[i][j];
+						grid[i][j] = nullptr;
+					}
+					else
+						grid[i][j]->Update();
+				}
 			}
 		}
 	}
