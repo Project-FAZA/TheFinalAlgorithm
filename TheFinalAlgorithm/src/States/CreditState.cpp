@@ -7,13 +7,6 @@
 
 #include "../Globals.h"
 
-// Add these to your CreditState class header file:
-// private:
-//     float scrollY;
-//     float scrollSpeed;
-//     bool isScrolling;
-
-// Initialize in constructor (add to your existing constructor)
 
 void CreditState::HandleInput(SDL_Event& e)
 {
@@ -30,23 +23,20 @@ void CreditState::Update()
 {
 	if (isScrolling)
 	{
-		// Move text upward (adjust speed as needed)
-		scrollY -= scrollSpeed * 0.020f; // Assuming ~60fps, adjust multiplier as needed
+		scrollY -= scrollSpeed * 0.020f; // Assuming ~60fps
 
-		// Reset scroll position when all content has passed the top
 		// Calculate total content height
 		float totalContentHeight = (14 * 35) + 50 + 40 + (4 * 150) + 300 + 300;
 
 		if (scrollY < -totalContentHeight)
 		{
-			scrollY = SCREEN_HEIGHT; // Reset to bottom for continuous loop
+			scrollY = SCREEN_HEIGHT; 
 		}
 	}
 }
 
 void CreditState::Render()
 {
-	// Use a smaller font size to fit more content
 	static auto font = AssetsManager::LoadFont("DroplineRegular-Wpegz.otf", 30);
 	static auto titleFont = AssetsManager::LoadFont("Freedom-10eM.ttf", 30);
 	static auto nameFont = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 18);
@@ -91,7 +81,6 @@ void CreditState::Render()
 
 	//UIManager::DrawText(this->game->GetRenderer(), HeadFont, "CREDITS", p, SCREEN_WIDTH / 2, 0);
 
-	// Render main credits
 	for (int i = 0; i < 14; i++)
 	{
 		int y = startY + lineHeight * i;
@@ -108,13 +97,11 @@ void CreditState::Render()
 	// Team section
 	int teamSectionStartY = startY + (14 * lineHeight) + sectionSpacing;
 
-	// Render "THE TEAM" heading
 	if (teamSectionStartY > -50 && teamSectionStartY < SCREEN_HEIGHT + 50)
 	{
 		UIManager::DrawText(renderer, TeamFont, "THE TEAM", p, SCREEN_WIDTH / 2, teamSectionStartY, true);
 	}
 
-	// Render team members with their roles
 	int teamMemberSpacing = 150;
 
 	for (int i = 0; i < 3; i++)
