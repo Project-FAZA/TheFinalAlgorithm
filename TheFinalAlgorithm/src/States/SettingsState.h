@@ -2,7 +2,9 @@
 
 #include <vector>
 #include <iostream>
+#include <string>
 #include "./State.h"
+#include "../Globals.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_events.h>
 #include "../DataStructures/SettingsStack.h"
@@ -13,17 +15,46 @@ private:
 	SettingsStack st;
 	std::vector<std::string> rootOpts = { "Video", "Audio", "Back" };
 
-	class VideoSettingsState : public State
-	{
-	public:
-		VideoSettingsState(Game* g) : State(g) {};
-	};
+	// Selection variables - shared with all sub-states
+	int selected = 0;
+	float selectorY = 0;
+	float spacing = 100;
+	float totalHeight = (float)rootOpts.size() * spacing;
+	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2) + 100;
+
+	// X-position variables to replace magic numbers
+	float selectorX = SCREEN_WIDTH / 2.0f - 600.0f;  // Selector ">" position
+	float optionsX = SCREEN_WIDTH / 2.0f - 525.0f;   // Options text position
 
 public:
 	SettingsState(Game* g) : State(g) {};
 
+	// Getters for selection variables
+	int GetSelected() const { return selected; }
+	float GetSelectorY() const { return selectorY; }
+	float GetSpacing() const { return spacing; }
+	float GetStartY() const { return startY; }
+	float GetSelectorX() const { return selectorX; }
+	float GetOptionsX() const { return optionsX; }
+	const std::vector<std::string>& GetRootOptions() const { return rootOpts; }
+
+	// Setters for selection variables
+	void SetSelected(int s) { selected = s; }
+	void SetSelectorY(float y) { selectorY = y; }
+
+	void Push(State* state) { st.Push(state); }
+	void Pop()
+	{
+		if (!st.Empty())
+		{
+			st.Pop();
+			selected = 0;
+		}
+	}
+	bool IsStackEmpty() { return st.Empty(); }
+	State* GetTopState() { return st.Peek(); }
+
 	void HandleInput(SDL_Event& e) override;
 	void Update() override;
-
 	void Render() override;
 };
