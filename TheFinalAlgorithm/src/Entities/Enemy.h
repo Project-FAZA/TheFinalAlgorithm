@@ -19,9 +19,11 @@ class Enemy : public Entity
 protected:
 	int health = 100;
 	Cooldown cooldown;
+	float attackingPoint; // amount of grid pixels to cross, in order to attack grid;
+	float speed;
 
 public:
-	Enemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3) : Entity(renderer, "e1.png", x, y, w, h), cooldown(maxCooldown)
+	Enemy(SDL_Renderer* renderer, float x, float y, float aP, float w = 0, float h = 0, float maxCooldown = 3, float s = 40) : Entity(renderer, "e1.png", x, y, w, h), cooldown(maxCooldown), attackingPoint(aP), speed(s)
 	{
 	}
 
@@ -33,7 +35,24 @@ public:
 
 		cooldown.Update(Game::deltaTime);
 
+		if (x >= attackingPoint)
+		{
+			if (!cooldown.Pending())
+			{
+				Shoot();
+				cooldown.Activate();
+			}
+		}
+		else
+		{
+			double dX = speed * Game::deltaTime;
+
+			this->x += static_cast<float>(dX);
+		}
+
+
 		if (cooldown.Pending()) return;
+
 	}
 
 	void Render()
@@ -51,6 +70,11 @@ public:
 	{
 		health -= dmg;
 		std::cout << "HP: " << health << std::endl;
+	}
+
+	void Shoot()
+	{
+		new Bullet(renderer, x, y, x + 1, y, 500, 10, false);
 	}
 
 	virtual EnemyType GetType() const { return EnemyType::NONE; }

@@ -148,7 +148,6 @@ void PlayState::CheckBulletCollisions()
 		if (!bullet) continue;
 
 		SDL_FRect bRect = bullet->GetRect();
-
 		if (bullet->friendly)
 		{
 			for (auto* enemy : GetAllEnemies())
