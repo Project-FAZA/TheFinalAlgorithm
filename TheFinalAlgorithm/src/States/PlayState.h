@@ -14,9 +14,6 @@ class PlayState : public State
 {
 private:
 	float offset = 150;
-	float cellSize = 50;
-	int gridCols = 15;
-	int gridRows = 10;
 
 	Grid* gridEntity;
 
@@ -27,6 +24,8 @@ private:
 	EnemyWave* enemyWave;
 
 	Cooldown spawnCooldown;
+
+	int bits; // coins
 public:
 	PlayState(Game* g);
 	~PlayState();

@@ -164,6 +164,7 @@ void PlayState::CheckBulletCollisions()
 		}
 		else
 		{
+			float cellSize = gridEntity->GetCellSize();
 			for (int i = 0; i < GRID_ROWS; i++)
 			{
 				for (int j = 0; j < GRID_COLS; j++)
@@ -193,6 +194,7 @@ void PlayState::CheckEnemyCollisions()
 {
 	float x = gridEntity->GetX();
 	float y = gridEntity->GetY();
+	float cellSize = gridEntity->GetCellSize();
 
 	for (auto* enemy : GetAllEnemies())
 	{

@@ -50,6 +50,8 @@ public:
 		}
 	}
 
+	float GetCellSize() const { return cellSize; }
+
 	// Converts pixel position to grid cell coordinates
 	void PixelsToCoord(float px, float py, int* cx, int* cy) const
 	{
