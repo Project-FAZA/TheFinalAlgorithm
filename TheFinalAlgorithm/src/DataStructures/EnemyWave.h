@@ -6,6 +6,7 @@
 #include "SDL3/SDL.h"
 #include "../Entities/Enemy.h"
 #include "../Entities/Enemies/BasicEnemy.h"
+#include "../Entities/Enemies/TankEnemy.h"
 #include "../Entities//Grid.h"
 #include "EnemyQueue.h"
 
@@ -237,10 +238,10 @@ public:
 		int mediumCount = static_cast<int>(std::round(totalEnemies * w_medium));
 		int hardCount = totalEnemies - (easyCount + mediumCount);
 
+		float spawnY = upY + rand() % (int)(downY - upY + 1);
 		// Generate enemies and add to spawn queue
 		for (int i = 0; i < easyCount; ++i)
 		{
-			float spawnY = upY + rand() % (int)(downY - upY + 1);
 
 			AddEnemyToSpawn(new BasicEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));  // Assuming Enemy subclasses
 		}
@@ -250,7 +251,7 @@ public:
 		}
 		for (int i = 0; i < hardCount; ++i)
 		{
-			// AddEnemyToSpawn(new HardEnemy(round));
+			AddEnemyToSpawn(new TankEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));
 		}
 	}
 
