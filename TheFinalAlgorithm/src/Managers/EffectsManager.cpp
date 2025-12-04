@@ -12,18 +12,18 @@ void EffectsManager::Init(SDL_Renderer* r)
 
 Effect* EffectsManager::Add(const std::string& name, float x, float y, float w, float h, int totalFrames, int duration)
 {
-	Effect* a = new Effect();
-	a->name = name;
-	a->x = x;
-	a->y = y;
-	a->w = w;
-	a->h = h;
-	a->totalFrames = totalFrames;
-	a->duration = duration;
-	a->lastTime = SDL_GetTicks();
+	Effect* e = new Effect();
+	e->name = name;
+	e->x = x;
+	e->y = y;
+	e->w = w;
+	e->h = h;
+	e->totalFrames = totalFrames;
+	e->duration = duration;
+	e->lastTime = SDL_GetTicks();
 
 	// Load frames: Effects/<name>/0.png ... N.png
-	a->frames.reserve(totalFrames);
+	e->frames.reserve(totalFrames);
 
 	for (int i = 0; i < totalFrames; i++)
 	{
@@ -36,29 +36,29 @@ Effect* EffectsManager::Add(const std::string& name, float x, float y, float w, 
 			std::cerr << "Failed to load Effect frame: " << path << "\n";
 		}
 
-		a->frames.push_back(tex);
+		e->frames.push_back(tex);
 	}
 
-	Effects.push_back(a);
-	return a;
+	Effects.push_back(e);
+	return e;
 }
 
 void EffectsManager::UpdateAll()
 {
 	Uint32 now = SDL_GetTicks();
 
-	for (auto* anim : Effects)
+	for (auto* eff : Effects)
 	{
-		if (anim->finished) continue;
+		if (eff->finished) continue;
 
-		if (now - anim->lastTime >= anim->duration)
+		if (now - eff->lastTime >= eff->duration)
 		{
-			anim->currentFrame++;
-			anim->lastTime = now;
+			eff->currentFrame++;
+			eff->lastTime = now;
 
-			if (anim->currentFrame >= anim->totalFrames)
+			if (eff->currentFrame >= eff->totalFrames)
 			{
-				anim->finished = true;
+				eff->finished = true;
 			}
 		}
 	}
@@ -82,14 +82,14 @@ void EffectsManager::UpdateAll()
 
 void EffectsManager::RenderAll()
 {
-	for (auto* anim : Effects)
+	for (auto* eff : Effects)
 	{
-		if (anim->finished) continue;
+		if (eff->finished) continue;
 
-		SDL_Texture* frame = anim->frames[anim->currentFrame];
+		SDL_Texture* frame = eff->frames[eff->currentFrame];
 		if (!frame) continue;
 
-		SDL_FRect dst{ anim->x, anim->y, anim->w, anim->h };
+		SDL_FRect dst{ eff->x, eff->y, eff->w, eff->h };
 		SDL_RenderTexture(renderer, frame, nullptr, &dst);
 	}
 }
