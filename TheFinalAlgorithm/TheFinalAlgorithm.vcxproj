@@ -43,6 +43,7 @@
     <ClInclude Include="src\DataStructures\SettingsStack.h" />
     <ClInclude Include="src\Entities\Bullet.h" />
     <ClInclude Include="src\Entities\Enemies\BasicEnemy.h" />
+    <ClInclude Include="src\Entities\Enemies\TankEnemy.h" />
     <ClInclude Include="src\Entities\Enemy.h" />
     <ClInclude Include="src\Entities\Entity.h" />
     <ClInclude Include="src\Entities\Grid.h" />
