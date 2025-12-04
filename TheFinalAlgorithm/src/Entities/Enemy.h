@@ -11,7 +11,7 @@ enum class EnemyType
 	NONE,
 	BASIC,
 	ADVANCED,
-	TRAIN
+	TANK
 };
 
 class Enemy : public Entity
@@ -21,7 +21,7 @@ protected:
 	Cooldown cooldown;
 
 	float cellsToCross; // amount of cells to cross
-	float attackingPoint; // amount of pixels to cross, in order to attack grid;
+	float attackingPoint = 100; // amount of pixels to cross, in order to attack grid;
 	float speed;
 
 public:
@@ -41,7 +41,7 @@ public:
 		{
 			if (!cooldown.Pending())
 			{
-				Shoot();
+				Attack();
 				cooldown.Activate();
 			}
 		}
@@ -68,13 +68,13 @@ public:
 		std::cout << "NO LONGER ACTIVE" << std::endl;
 	}
 
-	void TakeDamage(int dmg)
+	virtual void TakeDamage(int dmg)
 	{
 		health -= dmg;
 		std::cout << "HP: " << health << std::endl;
 	}
 
-	void Shoot()
+	virtual void Attack()
 	{
 		new Bullet(renderer, x, y, x + 1, y, 500, 10, false);
 	}
