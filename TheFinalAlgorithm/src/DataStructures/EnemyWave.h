@@ -80,8 +80,9 @@ private:
 
 public:
 	// Constructor
-	EnemyWave(SDL_Renderer* r, float uY, float dY, Grid* g) : renderer(r), upY(uY), downY(dY), gridEntity(g)
+	EnemyWave(SDL_Renderer* r, Grid* g) : renderer(r), gridEntity(g)
 	{
+		gridEntity->GetPathwayYRange(upY, downY);
 		enemiesToSpawn = new EnemyQueue();
 	}
 
@@ -241,7 +242,7 @@ public:
 		{
 			float spawnY = upY + rand() % (int)(downY - upY + 1);
 
-			AddEnemyToSpawn(new BasicEnemy(renderer, -50, spawnY, 50, 50));  // Assuming Enemy subclasses
+			AddEnemyToSpawn(new BasicEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));  // Assuming Enemy subclasses
 		}
 		for (int i = 0; i < mediumCount; ++i)
 		{
