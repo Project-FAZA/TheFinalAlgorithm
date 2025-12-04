@@ -2,6 +2,7 @@
 #include "../States/MenuState.h"
 #include "../Globals.h"
 #include "../Managers/AssetsManager.h"
+#include "../Managers//EffectsManager.h"
 
 //int TestAudio()
 //{
@@ -41,6 +42,7 @@ Game::Game()
 
 	SDL_SetRenderVSync(renderer, 1);
 
+	EffectsManager::Init(renderer);
 	SDL_Log("[START] Game has been started.");
 
 	currentState = new MenuState(this);
