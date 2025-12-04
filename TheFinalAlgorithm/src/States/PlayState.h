@@ -25,7 +25,7 @@ private:
 
 	Cooldown spawnCooldown;
 
-	int bits; // coins
+	int bits = 64; // coins
 public:
 	PlayState(Game* g);
 	~PlayState();

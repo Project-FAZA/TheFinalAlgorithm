@@ -154,6 +154,7 @@ void PlayState::CheckBulletCollisions()
 				{
 
 					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
+					bits += 8;
 					enemy->TakeDamage(bullet->damage);
 					bullet->SetActive(false);
 				}
