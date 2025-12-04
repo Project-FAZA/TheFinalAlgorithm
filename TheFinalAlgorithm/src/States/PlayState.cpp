@@ -22,7 +22,7 @@ PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
 	float upY, downY;
 	gridEntity->GetPathwayYRange(upY, downY);
 
-	enemyWave = new EnemyWave(this->game->GetRenderer(), upY, downY);
+	enemyWave = new EnemyWave(this->game->GetRenderer(), upY, downY, gridEntity);
 
 	// Testing
 	enemyWave->GenerateEnemies();

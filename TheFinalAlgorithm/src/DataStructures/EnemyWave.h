@@ -5,7 +5,8 @@
 #include <cmath>
 #include "SDL3/SDL.h"
 #include "../Entities/Enemy.h"
-#include "../Entities//Enemies//BasicEnemy.h"
+#include "../Entities/Enemies/BasicEnemy.h"
+#include "../Entities//Grid.h"
 #include "EnemyQueue.h"
 
 /*
@@ -23,6 +24,7 @@ private:
 	std::vector<Enemy*> enemies;  // Heap storage for active enemies
 	EnemyQueue* enemiesToSpawn;    // Custom queue for enemies waiting to spawn
 	SDL_Renderer* renderer;
+	Grid* gridEntity;
 	int round = 1;
 
 	float upY, downY;
@@ -78,7 +80,7 @@ private:
 
 public:
 	// Constructor
-	EnemyWave(SDL_Renderer* r, float uY, float dY) : renderer(r), upY(uY), downY(dY)
+	EnemyWave(SDL_Renderer* r, float uY, float dY, Grid* g) : renderer(r), upY(uY), downY(dY), gridEntity(g)
 	{
 		enemiesToSpawn = new EnemyQueue();
 	}
@@ -199,6 +201,7 @@ public:
 		Enemy* enemy = enemiesToSpawn->Dequeue();
 		if (enemy)
 		{
+			enemy->SetAttackingPoint(gridEntity->GetCellSize(), gridEntity->GetX());
 			Push(enemy);
 		}
 	}

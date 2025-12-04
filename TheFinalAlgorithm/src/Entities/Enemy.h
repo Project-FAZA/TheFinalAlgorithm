@@ -19,11 +19,13 @@ class Enemy : public Entity
 protected:
 	int health = 100;
 	Cooldown cooldown;
-	float attackingPoint; // amount of grid pixels to cross, in order to attack grid;
+
+	float cellsToCross; // amount of cells to cross
+	float attackingPoint; // amount of pixels to cross, in order to attack grid;
 	float speed;
 
 public:
-	Enemy(SDL_Renderer* renderer, float x, float y, float aP, float w = 0, float h = 0, float maxCooldown = 3, float s = 40) : Entity(renderer, "e1.png", x, y, w, h), cooldown(maxCooldown), attackingPoint(aP), speed(s)
+	Enemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0, float maxCooldown = 3, float s = 40, const std::string& img = "e1.png", float cToC = 5) : Entity(renderer, img, x, y, w, h), cooldown(maxCooldown), speed(s), cellsToCross(cToC)
 	{
 	}
 
@@ -80,4 +82,9 @@ public:
 	virtual EnemyType GetType() const { return EnemyType::NONE; }
 
 	int GetPriority() const { return health; }
+
+	void SetAttackingPoint(float cellSize, float offset)
+	{
+		attackingPoint = offset + cellsToCross * cellSize;
+	}
 };
