@@ -16,6 +16,10 @@ private:
 public:
 	static bool fullScreen;
 
+	static int masterVolume;  // 0 - 100
+	static int musicVolume;   // 0 - 100
+	static int sfxVolume;     // 0 - 100
+
 	static int GetScreenWidth();
 	static int GetScreenHeight();
 

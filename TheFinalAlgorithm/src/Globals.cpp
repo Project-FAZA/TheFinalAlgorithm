@@ -9,6 +9,10 @@ int GlobalSettings::fullScreenHeight = 0;
 
 bool GlobalSettings::fullScreen = false;
 
+int GlobalSettings::masterVolume = 100;  // 0 - 100
+int GlobalSettings::musicVolume = 100;   // 0 - 100
+int GlobalSettings::sfxVolume = 100;     // 0 - 100
+
 int GlobalSettings::GetScreenWidth()
 {
 	return (!fullScreen || !GlobalSettings::fullScreenWidth || !GlobalSettings::fullScreenHeight) ? screenWidth : fullScreenWidth;
