@@ -152,5 +152,8 @@
     <ClInclude Include="src\Entities\Enemies\TankEnemy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\States\Settings\VideoSettingsState.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
