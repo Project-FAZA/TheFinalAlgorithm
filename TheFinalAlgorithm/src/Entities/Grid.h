@@ -75,8 +75,8 @@ public:
 		float width = cellSize * GRID_COLS;
 		float height = cellSize * GRID_ROWS;
 
-		x = (SCREEN_WIDTH - width) / 2;
-		y = (SCREEN_HEIGHT - height) / 2;
+		x = (GlobalSettings::screenWidth - width) / 2;
+		y = (GlobalSettings::screenHeight - height) / 2;
 	}
 
 	bool IsBase(int i, int j) const

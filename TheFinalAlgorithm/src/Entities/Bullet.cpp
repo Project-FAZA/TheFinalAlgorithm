@@ -29,6 +29,6 @@ void Bullet::Update()
 	x += dx * speed * Game::deltaTime;
 	y += dy * speed * Game::deltaTime;
 
-	if (x < 0 || x > SCREEN_WIDTH || y < 0 || y > SCREEN_HEIGHT)
+	if (x < 0 || x > GlobalSettings::screenWidth || y < 0 || y > GlobalSettings::screenHeight)
 		active = false;
 }

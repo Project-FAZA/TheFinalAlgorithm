@@ -20,11 +20,11 @@ private:
 	float selectorY = 0;
 	float spacing = 100;
 	float totalHeight = (float)rootOpts.size() * spacing;
-	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2) + 100;
+	float startY = (GlobalSettings::screenHeight / 2) - (totalHeight / 2) + 100;
 
 	// X-position variables to replace magic numbers
-	float selectorX = SCREEN_WIDTH / 2.0f - 600.0f;  // Selector ">" position
-	float optionsX = SCREEN_WIDTH / 2.0f - 525.0f;   // Options text position
+	float selectorX = GlobalSettings::screenWidth / 2.0f - 600.0f;  // Selector ">" position
+	float optionsX = GlobalSettings::screenWidth / 2.0f - 525.0f;   // Options text position
 
 public:
 	SettingsState(Game* g) : State(g) {};

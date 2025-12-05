@@ -26,6 +26,7 @@
     <ClCompile Include="src\Entities\Towers\BombTower.cpp" />
     <ClCompile Include="src\Entities\Towers\SniperTower.cpp" />
     <ClCompile Include="src\Game\Game.cpp" />
+    <ClCompile Include="src\Globals.cpp" />
     <ClCompile Include="src\Leaderboard\Leaderboard.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Managers\EffectsManager.cpp" />

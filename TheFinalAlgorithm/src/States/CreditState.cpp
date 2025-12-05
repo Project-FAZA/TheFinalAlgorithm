@@ -30,7 +30,7 @@ void CreditState::Update()
 
 		if (scrollY < -totalContentHeight)
 		{
-			scrollY = SCREEN_HEIGHT; 
+			scrollY = GlobalSettings::screenHeight; 
 		}
 	}
 }
@@ -75,31 +75,31 @@ void CreditState::Render()
 	SDL_Renderer* renderer = this->game->GetRenderer();
 
 	// Calculate positions with scrolling offset
-	int startY = static_cast<int>(scrollY) + SCREEN_HEIGHT; // Start below screen
+	int startY = static_cast<int>(scrollY) + GlobalSettings::screenHeight; // Start below screen
 	int lineHeight = 35;
 	int sectionSpacing = 120;
 
-	//UIManager::DrawText(this->game->GetRenderer(), HeadFont, "CREDITS", p, SCREEN_WIDTH / 2, 0);
+	//UIManager::DrawText(this->game->GetRenderer(), HeadFont, "CREDITS", p, GlobalSettings::screenWidth / 2, 0);
 
 	for (int i = 0; i < 14; i++)
 	{
 		int y = startY + lineHeight * i;
 		// Only render if visible on screen (performance optimization)
-		if (y > -50 && y < SCREEN_HEIGHT + 50)
+		if (y > -50 && y < GlobalSettings::screenHeight + 50)
 		{
-			if (i == 0) UIManager::DrawText(renderer, HeadFont, credits[i], p, SCREEN_WIDTH / 2, y, true);
-			else if (i == 9) UIManager::DrawText(renderer, font, credits[i], p, SCREEN_WIDTH / 2, y, true);
+			if (i == 0) UIManager::DrawText(renderer, HeadFont, credits[i], p, GlobalSettings::screenWidth / 2, y, true);
+			else if (i == 9) UIManager::DrawText(renderer, font, credits[i], p, GlobalSettings::screenWidth / 2, y, true);
 			else if (credits[i] != nullptr && credits[i][0] != '\0')
-				UIManager::DrawText(renderer, font, credits[i], c, SCREEN_WIDTH / 2, y, true);
+				UIManager::DrawText(renderer, font, credits[i], c, GlobalSettings::screenWidth / 2, y, true);
 		}
 	}
 
 	// Team section
 	int teamSectionStartY = startY + (14 * lineHeight) + sectionSpacing;
 
-	if (teamSectionStartY > -50 && teamSectionStartY < SCREEN_HEIGHT + 50)
+	if (teamSectionStartY > -50 && teamSectionStartY < GlobalSettings::screenHeight + 50)
 	{
-		UIManager::DrawText(renderer, TeamFont, "THE TEAM", p, SCREEN_WIDTH / 2, teamSectionStartY, true);
+		UIManager::DrawText(renderer, TeamFont, "THE TEAM", p, GlobalSettings::screenWidth / 2, teamSectionStartY, true);
 	}
 
 	int teamMemberSpacing = 150;
@@ -111,17 +111,17 @@ void CreditState::Render()
 		// Only render if visible on screen
 
 			// Render title (role)
-		UIManager::DrawText(renderer, titleFont, titles[i], y, SCREEN_WIDTH / 2, memberY, true);
+		UIManager::DrawText(renderer, titleFont, titles[i], y, GlobalSettings::screenWidth / 2, memberY, true);
 
 		// Render name
-		UIManager::DrawText(renderer, font, names[i], c, SCREEN_WIDTH / 2, memberY + 50, true);
+		UIManager::DrawText(renderer, font, names[i], c, GlobalSettings::screenWidth / 2, memberY + 50, true);
 
 		// Render roll number
-		UIManager::DrawText(renderer, font, rollNums[i], c, SCREEN_WIDTH / 2, memberY + 100, true);
+		UIManager::DrawText(renderer, font, rollNums[i], c, GlobalSettings::screenWidth / 2, memberY + 100, true);
 
 	}
 
 	// Add instructions (static position at bottom)
 	const char* instruction = "Press ESC to skip";
-	UIManager::DrawText(renderer, nameFont, instruction, c, SCREEN_WIDTH / 2, SCREEN_HEIGHT - 30, true);
+	UIManager::DrawText(renderer, nameFont, instruction, c, GlobalSettings::screenWidth / 2, GlobalSettings::screenHeight - 30, true);
 }

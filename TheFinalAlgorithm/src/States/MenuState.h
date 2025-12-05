@@ -17,7 +17,7 @@ private:
 
 	float spacing = 100;
 	float totalHeight = (float)opts.size() * spacing;
-	float startY = (SCREEN_HEIGHT / 2) - (totalHeight / 2) + 100;
+	float startY = (GlobalSettings::screenHeight / 2) - (totalHeight / 2) + 100;
 
 public:
 	MenuState(Game* g) : State(g) {}

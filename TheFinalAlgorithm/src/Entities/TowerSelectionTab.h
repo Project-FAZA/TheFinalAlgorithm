@@ -22,8 +22,8 @@ public:
 	{
 		float totalWidth = tabCount * tabSize + (tabCount - 1) * spacing;
 
-		x = (SCREEN_WIDTH - totalWidth) / 2.0f;
-		y = SCREEN_HEIGHT - tabSize;
+		x = (GlobalSettings::screenWidth - totalWidth) / 2.0f;
+		y = GlobalSettings::screenHeight - tabSize;
 	}
 
 	void HandleInput(SDL_Event& e) override
