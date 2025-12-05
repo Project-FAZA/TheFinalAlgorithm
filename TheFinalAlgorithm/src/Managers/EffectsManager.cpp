@@ -25,7 +25,7 @@ Effect* EffectsManager::Add(const std::string& name, float x, float y, float w, 
 	// Load frames: Effects/<name>/0.png ... N.png
 	e->frames.reserve(totalFrames);
 
-	for (int i = 0; i < totalFrames; i++)
+	for (int i = 1; i <= totalFrames; i++)
 	{
 		std::string path = "Effects/" + name + "/" + std::to_string(i) + ".png";
 
@@ -70,8 +70,6 @@ void EffectsManager::UpdateAll()
 			{
 				if (a->finished)
 				{
-					for (auto* tex : a->frames)
-						SDL_DestroyTexture(tex);
 					delete a;
 					return true;
 				}

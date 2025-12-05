@@ -3,6 +3,7 @@
 #include <iostream>
 #include "Entity.h"
 #include "../Cooldown/Cooldown.h"
+#include "../Managers/EffectsManager.h"
 #include "Bullet.h"
 #include <vector>
 
@@ -66,6 +67,7 @@ public:
 	{
 		active = false;
 		std::cout << "NO LONGER ACTIVE" << std::endl;
+		EffectsManager::Add("Explosion", x, y, width, height, 12, 50);
 	}
 
 	virtual void TakeDamage(int dmg)

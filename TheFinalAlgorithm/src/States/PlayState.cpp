@@ -9,6 +9,7 @@
 #include <SDL3/SDL_events.h>
 #include "../Globals.h"
 #include "../Entities/Tower.h"
+#include "../Managers/EffectsManager.h"
 
 PlayState* PlayState::instance = nullptr;
 
@@ -45,6 +46,8 @@ void PlayState::HandleInput(SDL_Event& e)
 
 void PlayState::Update()
 {
+	EffectsManager::UpdateAll();
+
 	gridEntity->Update();
 
 	spawnCooldown.Update(this->game->deltaTime);
@@ -68,6 +71,7 @@ void PlayState::Update()
 
 void PlayState::Render()
 {
+
 	gridEntity->Render();
 
 	enemyWave->RenderAll();
@@ -76,6 +80,8 @@ void PlayState::Render()
 	RenderAllBullets();
 
 	tst->Render();
+
+	EffectsManager::RenderAll();
 }
 
 void PlayState::AddBullet(Bullet* b)
