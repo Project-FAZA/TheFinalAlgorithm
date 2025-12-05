@@ -123,6 +123,12 @@ public:
 			{
 				if (*selectedTab == 3)
 				{
+					if (grid[cy][cx] != nullptr)
+					{
+						SDL_Log("Cell (%d, %d) already occupied", cx, cy);
+						return;
+					}
+
 					grid[cy][cx] = new BombTower(renderer,
 						x + cx * cellSize,
 						y + cy * cellSize,
