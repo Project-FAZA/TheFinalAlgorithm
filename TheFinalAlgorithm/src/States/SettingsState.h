@@ -13,7 +13,7 @@ class SettingsState : public State
 {
 private:
 	SettingsStack st;
-	std::vector<std::string> rootOpts = { "Video", "Audio", "Back" };
+	std::vector<std::string> rootOpts = { "Preferences", "Video", "Audio", "Back" };
 
 	// Selection variables - shared with all sub-states
 	int selected = 0;

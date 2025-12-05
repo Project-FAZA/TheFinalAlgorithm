@@ -31,15 +31,15 @@ void SettingsState::HandleInput(SDL_Event& e)
 			break;
 
 		case SDL_SCANCODE_RETURN:
-			if (selected == 0) // Video
+			if (selected == 1) // Video
 			{
 				Push(new VideoSettingsState(this->game, this));
 			}
-			else if (selected == 1) // Audio
+			else if (selected == 2) // Audio
 			{
 				Push(new AudioSettingsState(this->game, this));
 			}
-			else if (selected == 2) // Back
+			else if (selected == 3) // Back
 			{
 				this->game->ChangeState(new MenuState(this->game));
 			}
