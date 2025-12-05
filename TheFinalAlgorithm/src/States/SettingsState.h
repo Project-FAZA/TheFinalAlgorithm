@@ -20,11 +20,11 @@ private:
 	float selectorY = 0;
 	float spacing = 100;
 	float totalHeight = (float)rootOpts.size() * spacing;
-	float startY = (GlobalSettings::screenHeight / 2) - (totalHeight / 2) + 100;
+	float startY = (GlobalSettings::GetScreenHeight() / 2.0f) - (totalHeight / 2) + 100;
 
 	// X-position variables to replace magic numbers
-	float selectorX = GlobalSettings::screenWidth / 2.0f - 600.0f;  // Selector ">" position
-	float optionsX = GlobalSettings::screenWidth / 2.0f - 525.0f;   // Options text position
+	float selectorX = GlobalSettings::GetScreenWidth() / 2.0f - 600.0f;  // Selector ">" position
+	float optionsX = GlobalSettings::GetScreenWidth() / 2.0f - 525.0f;   // Options text position
 
 public:
 	SettingsState(Game* g) : State(g) {};
@@ -41,6 +41,13 @@ public:
 	// Setters for selection variables
 	void SetSelected(int s) { selected = s; }
 	void SetSelectorY(float y) { selectorY = y; }
+
+	void RefreshLayout()
+	{
+		startY = (GlobalSettings::GetScreenHeight() / 2.0f) - (totalHeight / 2) + 100;
+		selectorX = GlobalSettings::GetScreenWidth() / 2.0f - 600.0f;
+		optionsX = GlobalSettings::GetScreenWidth() / 2.0f - 525.0f;
+	}
 
 	void Push(State* state) { st.Push(state); }
 	void Pop()

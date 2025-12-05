@@ -92,11 +92,11 @@ void MenuState::Render()
 	static SDL_Color green = { 255, 0, 150, 255 };
 	static SDL_Color purple = { 255, 0, 255, 255 };
 
-	UIManager::DrawText(this->game->GetRenderer(), menuFont, "THE FINAL ALGORITHM", purple, GlobalSettings::screenWidth / 2.0, 150, true);
-	UIManager::DrawText(this->game->GetRenderer(), font, ">", green, GlobalSettings::screenWidth / 2.0 - 600, selectorY, false);
+	UIManager::DrawText(this->game->GetRenderer(), menuFont, "THE FINAL ALGORITHM", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
+	UIManager::DrawText(this->game->GetRenderer(), font, ">", green, GlobalSettings::GetScreenWidth() / 2.0 - 600, selectorY, false);
 
 	for (int i = 0; i < opts.size(); i++)
 	{
-		UIManager::DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, GlobalSettings::screenWidth / 2 - 525, startY + i * spacing, false);
+		UIManager::DrawText(this->game->GetRenderer(), font, opts[i].c_str(), (selected != i) ? white : green, GlobalSettings::GetScreenWidth() / 2 - 525, startY + i * spacing, false);
 	}
 }

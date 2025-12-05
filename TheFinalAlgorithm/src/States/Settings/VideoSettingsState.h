@@ -3,6 +3,7 @@
 #include <SDL3/SDL.h>
 #include <iostream>
 #include "../SettingsState.h"
+#include <string>
 
 // VideoSettingsState implementation that uses SettingsState's selection variables
 class VideoSettingsState : public State
@@ -43,6 +44,9 @@ public:
 				}
 				else if (settingsState->GetSelected() == 1) // Fullscreen
 				{
+					GlobalSettings::fullScreen = !GlobalSettings::fullScreen;
+					SDL_SetWindowFullscreen(this->game->GetWindow(), GlobalSettings::fullScreen);
+					settingsState->RefreshLayout();
 					SDL_Log("Fullscreen settings selected");
 				}
 				break;
@@ -56,6 +60,8 @@ public:
 
 	void Update() override
 	{
+		videoOpts[0] = "Resolution: " + std::to_string(GlobalSettings::GetScreenWidth()) + " x " + std::to_string(GlobalSettings::GetScreenHeight());
+
 		float selectorTargetY = settingsState->GetStartY() + settingsState->GetSelected() * settingsState->GetSpacing();
 
 		static bool initialized = false;
@@ -80,7 +86,7 @@ public:
 		static SDL_Color purple = { 255, 0, 255, 255 };
 
 		// Draw title
-		UIManager::DrawText(this->game->GetRenderer(), menuFont, "VIDEO SETTINGS", purple, GlobalSettings::screenWidth / 2.0, 150, true);
+		UIManager::DrawText(this->game->GetRenderer(), menuFont, "VIDEO SETTINGS", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
 
 		// Draw selector arrow using shared selection variables
 		UIManager::DrawText(this->game->GetRenderer(), font, ">", green, settingsState->GetSelectorX(), settingsState->GetSelectorY(), false);

@@ -34,13 +34,15 @@ Game::Game()
 		SDL_Log("Couldn't initialize SDL_ttf: %s\n", SDL_GetError());
 	}
 
-	if (!SDL_CreateWindowAndRenderer("The Final Algorithm", GlobalSettings::screenWidth, GlobalSettings::screenHeight, 0, &window, &renderer))
+	if (!SDL_CreateWindowAndRenderer("The Final Algorithm", GlobalSettings::GetScreenWidth(), GlobalSettings::GetScreenHeight(), 0, &window, &renderer))
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Couldn't create window and renderer: %s", SDL_GetError());
 		exit(1);
 	}
 
 	SDL_SetRenderVSync(renderer, 1);
+
+	GlobalSettings::InitFullScreenResolution();
 
 	EffectsManager::Init(renderer);
 	SDL_Log("[START] Game has been started.");

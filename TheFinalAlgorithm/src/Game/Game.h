@@ -27,6 +27,7 @@ public:
 	void Render();
 
 	SDL_Renderer* GetRenderer() { return renderer; }
+	SDL_Window* GetWindow() { return window; }
 	void ChangeState(State* s)
 	{
 		if (currentState) delete currentState;

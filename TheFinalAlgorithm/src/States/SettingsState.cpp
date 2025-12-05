@@ -89,7 +89,7 @@ public:
 		static SDL_Color purple = { 255, 0, 255, 255 };
 
 		// Draw title
-		UIManager::DrawText(this->game->GetRenderer(), menuFont, "AUDIO SETTINGS", purple, GlobalSettings::screenWidth / 2.0, 150, true);
+		UIManager::DrawText(this->game->GetRenderer(), menuFont, "AUDIO SETTINGS", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
 
 		// Draw selector arrow using shared selection variables
 		UIManager::DrawText(this->game->GetRenderer(), font, ">", green, settingsState->GetSelectorX(), settingsState->GetSelectorY(), false);
@@ -195,7 +195,7 @@ void SettingsState::Render()
 	static SDL_Color purple = { 255, 0, 255, 255 };
 
 	// Draw title
-	UIManager::DrawText(this->game->GetRenderer(), menuFont, "SETTINGS", purple, GlobalSettings::screenWidth / 2.0, 150, true);
+	UIManager::DrawText(this->game->GetRenderer(), menuFont, "SETTINGS", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
 
 	// Draw selector arrow
 	UIManager::DrawText(this->game->GetRenderer(), font, ">", green, GetSelectorX(), selectorY, false);
