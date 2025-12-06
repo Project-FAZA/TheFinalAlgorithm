@@ -69,7 +69,7 @@ void PlayState::Update()
 
 	tst->Update();
 
-	if (gridEntity->Dead()) this->game->ChangeState(new GameOverState(this->game));
+	if (gridEntity->Dead()) this->game->ChangeState(new GameOverState(this->game, this->enemyWave->GetRound() - 1));
 }
 
 void PlayState::Render()
