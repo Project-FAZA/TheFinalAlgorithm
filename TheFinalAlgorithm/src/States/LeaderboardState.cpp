@@ -88,7 +88,7 @@ void LeaderboardState::Render()
 
 	// Display records
 	static auto scoreFont = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 20);
-	static SDL_Color green = { 20, 255, 100, 255 };
+	static SDL_Color green = { 0, 247, 255, 200 };
 
 	float startY = centerY - 30;   // inside arcade screen
 	float lineSpacing = 35;
