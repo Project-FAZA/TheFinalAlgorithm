@@ -6,6 +6,7 @@
 
 #include <sstream>
 #include <iomanip>
+#include "../Leaderboard/Leaderboard.h"
 
 LeaderboardState::LeaderboardState(Game* g) : State(g)
 {
@@ -14,18 +15,12 @@ LeaderboardState::LeaderboardState(Game* g) : State(g)
 
 void LeaderboardState::GetRecords()
 {
-	records = {
-		{"AAA", 12000},
-		{"NOO", 11000},
-		{"BOT", 9800},
-		{"KID", 9200},
-		{"YOU", 8800},
-		{"CPU", 8200},
-		{"DEV", 7800},
-		{"HAX", 7300},
-		{"NPC", 6900},
-		{"ZZZ", 6400},
-	};
+	records = Leaderboard::Load();
+
+	while (records.size() < visibleCount)
+	{
+		records.push_back({ "___", 0 });
+	}
 }
 
 
