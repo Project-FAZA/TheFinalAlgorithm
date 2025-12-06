@@ -29,6 +29,7 @@
     <ClCompile Include="src\Globals.cpp" />
     <ClCompile Include="src\Leaderboard\Leaderboard.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Managers\AudioManager.cpp" />
     <ClCompile Include="src\Managers\EffectsManager.cpp" />
     <ClCompile Include="src\Managers\AssetsManager.cpp" />
     <ClCompile Include="src\States\CreditState.cpp" />
@@ -59,6 +60,7 @@
     <ClInclude Include="src\Game\Game.h" />
     <ClInclude Include="src\Globals.h" />
     <ClInclude Include="src\Leaderboard\Leaderboard.h" />
+    <ClInclude Include="src\Managers\AudioManager.h" />
     <ClInclude Include="src\Managers\EffectsManager.h" />
     <ClInclude Include="src\Managers\AssetsManager.h" />
     <ClInclude Include="src\Managers\FileManager.h" />

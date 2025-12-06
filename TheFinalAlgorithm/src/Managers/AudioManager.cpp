@@ -107,6 +107,8 @@ void AudioManager::PlaySFX(const std::string& name)
 
 	MIX_SetTrackAudio(sfxTrack, it->second);
 	MIX_PlayTrack(sfxTrack, 0);
+
+	// Switch to: MIX_PlayAudio(MIX_Mixer *mixer, MIX_Audio *audio);
 }
 
 void AudioManager::Shutdown()
