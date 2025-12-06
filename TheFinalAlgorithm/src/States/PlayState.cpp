@@ -6,6 +6,7 @@
 #include "../Entities/Bullet.h"
 #include "../Entities/Enemy.h"
 #include "../Entities/Enemies/BasicEnemy.h"
+#include "GameOverState.h"
 #include <SDL3/SDL_events.h>
 #include "../Globals.h"
 #include "../Entities/Tower.h"
@@ -67,6 +68,8 @@ void PlayState::Update()
 	CheckEnemyCollisions();
 
 	tst->Update();
+
+	if (gridEntity->Dead()) this->game->ChangeState(new GameOverState(this->game));
 }
 
 void PlayState::Render()
