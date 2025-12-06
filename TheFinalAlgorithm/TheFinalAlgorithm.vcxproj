@@ -32,6 +32,8 @@
     <ClCompile Include="src\Managers\EffectsManager.cpp" />
     <ClCompile Include="src\Managers\AssetsManager.cpp" />
     <ClCompile Include="src\States\CreditState.cpp" />
+    <ClCompile Include="src\States\GameOverState.cpp" />
+    <ClCompile Include="src\States\LeaderboardState.cpp" />
     <ClCompile Include="src\States\MenuState.cpp" />
     <ClCompile Include="src\States\PlayState.cpp" />
     <ClCompile Include="src\States\SettingsState.cpp" />
@@ -62,6 +64,8 @@
     <ClInclude Include="src\Managers\FileManager.h" />
     <ClInclude Include="src\Managers\UIManager.h" />
     <ClInclude Include="src\States\CreditState.h" />
+    <ClInclude Include="src\States\GameOverState.h" />
+    <ClInclude Include="src\States\LeaderboardState.h" />
     <ClInclude Include="src\States\MenuState.h" />
     <ClInclude Include="src\States\PlayState.h" />
     <ClInclude Include="src\States\Settings\AudioSettingsState.h" />
