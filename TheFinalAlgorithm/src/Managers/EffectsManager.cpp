@@ -96,9 +96,6 @@ void EffectsManager::Clear()
 {
 	for (auto* a : Effects)
 	{
-		for (auto* tex : a->frames)
-			SDL_DestroyTexture(tex);
-
 		delete a;
 	}
 	Effects.clear();

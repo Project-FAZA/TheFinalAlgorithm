@@ -3,6 +3,7 @@
 #include "../Globals.h"
 #include "../Managers/AssetsManager.h"
 #include "../Managers//EffectsManager.h"
+#include "../Managers/AudioManager.h"
 
 //int TestAudio()
 //{
@@ -29,6 +30,8 @@ Game::Game()
 		SDL_Log("MIX_Init failed: %s", SDL_GetError());
 	}
 
+	AudioManager::Init();
+
 	if (!TTF_Init())
 	{
 		SDL_Log("Couldn't initialize SDL_ttf: %s\n", SDL_GetError());
@@ -53,6 +56,8 @@ Game::Game()
 Game::~Game()
 {
 	AssetsManager::Clear();
+	EffectsManager::Clear();
+	AudioManager::Shutdown();
 
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
