@@ -31,7 +31,11 @@ void SettingsState::HandleInput(SDL_Event& e)
 			break;
 
 		case SDL_SCANCODE_RETURN:
-			if (selected == 1) // Video
+			if (selected == 0) // Preferences
+			{
+				// Push(new PreferencesSettingsState(this->game, this));
+			}
+			else if (selected == 1) // Video
 			{
 				Push(new VideoSettingsState(this->game, this));
 			}

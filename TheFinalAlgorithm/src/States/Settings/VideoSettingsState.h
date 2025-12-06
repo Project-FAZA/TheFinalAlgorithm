@@ -61,6 +61,8 @@ public:
 	void Update() override
 	{
 		videoOpts[0] = "Resolution: " + std::to_string(GlobalSettings::GetScreenWidth()) + " x " + std::to_string(GlobalSettings::GetScreenHeight());
+		std::string add = GlobalSettings::fullScreen ? "On" : "Off";
+		videoOpts[1] = "Fullscreen: " + add;
 
 		float selectorTargetY = settingsState->GetStartY() + settingsState->GetSelected() * settingsState->GetSpacing();
 
