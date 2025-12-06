@@ -5,10 +5,18 @@
 
 class FileManager
 {
+private:
+	static std::string GetDataPath(const std::string& path)
+	{
+		// Always prepend "Data/"
+		return "Data/" + path;
+	}
+
 public:
 	static std::vector<std::string> ReadFile(const std::string& path)
 	{
-		std::ifstream file(path);
+		std::string fullPath = GetDataPath(path);
+		std::ifstream file(fullPath);
 		std::vector<std::string> lines;
 		std::string line;
 
@@ -23,7 +31,9 @@ public:
 
 	static bool WriteFile(const std::string& path, const std::vector<std::string>& lines)
 	{
-		std::ofstream file(path, std::ios::trunc);
+		std::string fullPath = GetDataPath(path);
+
+		std::ofstream file(fullPath, std::ios::trunc);
 		if (!file.is_open())
 			return false;
 
@@ -35,7 +45,9 @@ public:
 
 	static bool AppendLine(const std::string& path, const std::string& line)
 	{
-		std::ofstream file(path, std::ios::app);
+		std::string fullPath = GetDataPath(path);
+
+		std::ofstream file(fullPath, std::ios::app);
 		if (!file.is_open())
 			return false;
 
