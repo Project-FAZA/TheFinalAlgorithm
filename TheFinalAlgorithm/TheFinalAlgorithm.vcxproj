@@ -69,6 +69,7 @@
     <ClInclude Include="src\States\MenuState.h" />
     <ClInclude Include="src\States\PlayState.h" />
     <ClInclude Include="src\States\Settings\AudioSettingsState.h" />
+    <ClInclude Include="src\States\Settings\PreferencesSettingsState.h" />
     <ClInclude Include="src\States\Settings\VideoSettingsState.h" />
     <ClInclude Include="src\States\State.h" />
     <ClInclude Include="src\States\SettingsState.h" />

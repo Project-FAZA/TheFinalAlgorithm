@@ -15,6 +15,7 @@ private:
 
 public:
 	static bool fullScreen;
+	static bool usesMainBg;
 
 	static int masterVolume;  // 0 - 100
 	static int musicVolume;   // 0 - 100

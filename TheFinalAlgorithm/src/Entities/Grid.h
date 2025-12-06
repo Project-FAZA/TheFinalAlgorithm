@@ -26,7 +26,7 @@ private:
 
 public:
 	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
-		: Entity(renderer, "bg1.png", x, y), selectedTab(sT)
+		: Entity(renderer, GlobalSettings::usesMainBg ? "bg1.png" : "bg2.png", x, y), selectedTab(sT)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{

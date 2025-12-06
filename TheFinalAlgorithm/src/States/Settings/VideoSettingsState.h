@@ -84,14 +84,14 @@ public:
 		static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 40);
 
 		static SDL_Color white = { 255, 255, 255, 255 };
-		static SDL_Color green = { 255, 0, 150, 255 };
+		static SDL_Color mainColor = { 255, 0, 150, 255 };
 		static SDL_Color purple = { 255, 0, 255, 255 };
 
 		// Draw title
 		UIManager::DrawText(this->game->GetRenderer(), menuFont, "VIDEO SETTINGS", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
 
 		// Draw selector arrow using shared selection variables
-		UIManager::DrawText(this->game->GetRenderer(), font, ">", green, settingsState->GetSelectorX(), settingsState->GetSelectorY(), false);
+		UIManager::DrawText(this->game->GetRenderer(), font, ">", mainColor, settingsState->GetSelectorX(), settingsState->GetSelectorY(), false);
 
 		// Draw menu options (using VideoSettingsState's own options)
 		for (int i = 0; i < videoOpts.size(); i++)
@@ -100,7 +100,7 @@ public:
 				this->game->GetRenderer(),
 				font,
 				videoOpts[i].c_str(),
-				(settingsState->GetSelected() != i) ? white : green,
+				(settingsState->GetSelected() != i) ? white : mainColor,
 				settingsState->GetOptionsX(),
 				settingsState->GetStartY() + i * settingsState->GetSpacing(),
 				false

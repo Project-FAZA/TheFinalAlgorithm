@@ -8,6 +8,7 @@ int GlobalSettings::fullScreenWidth = 0;
 int GlobalSettings::fullScreenHeight = 0;
 
 bool GlobalSettings::fullScreen = false;
+bool GlobalSettings::usesMainBg = true;
 
 int GlobalSettings::masterVolume = 100;  // 0 - 100
 int GlobalSettings::musicVolume = 100;   // 0 - 100

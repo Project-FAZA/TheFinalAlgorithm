@@ -4,6 +4,7 @@
 #include "../Managers/UIManager.h"
 #include "Settings/VideoSettingsState.h"
 #include "Settings/AudioSettingsState.h"
+#include "Settings/PreferencesSettingsState.h"
 #include "MenuState.h"
 #include "../Globals.h"
 #include <SDL3/SDL_keycode.h>
@@ -33,7 +34,7 @@ void SettingsState::HandleInput(SDL_Event& e)
 		case SDL_SCANCODE_RETURN:
 			if (selected == 0) // Preferences
 			{
-				// Push(new PreferencesSettingsState(this->game, this));
+				Push(new PreferencesSettingsState(this->game, this));
 			}
 			else if (selected == 1) // Video
 			{
@@ -93,14 +94,14 @@ void SettingsState::Render()
 	static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 40);
 
 	static SDL_Color white = { 255, 255, 255, 255 };
-	static SDL_Color green = { 255, 0, 150, 255 };
+	static SDL_Color mainColor = { 255, 0, 150, 255 };
 	static SDL_Color purple = { 255, 0, 255, 255 };
 
 	// Draw title
 	UIManager::DrawText(this->game->GetRenderer(), menuFont, "SETTINGS", purple, GlobalSettings::GetScreenWidth() / 2.0, 150, true);
 
 	// Draw selector arrow
-	UIManager::DrawText(this->game->GetRenderer(), font, ">", green, GetSelectorX(), selectorY, false);
+	UIManager::DrawText(this->game->GetRenderer(), font, ">", mainColor, GetSelectorX(), selectorY, false);
 
 	// Draw menu options (using SettingsState's own rootOpts)
 	for (int i = 0; i < rootOpts.size(); i++)
@@ -109,7 +110,7 @@ void SettingsState::Render()
 			this->game->GetRenderer(),
 			font,
 			rootOpts[i].c_str(),
-			(selected != i) ? white : green,
+			(selected != i) ? white : mainColor,
 			GetOptionsX(),
 			startY + i * spacing,
 			false
