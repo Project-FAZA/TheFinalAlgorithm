@@ -238,19 +238,20 @@ public:
 		int mediumCount = static_cast<int>(std::round(totalEnemies * w_medium));
 		int hardCount = totalEnemies - (easyCount + mediumCount);
 
-		float spawnY = upY + rand() % (int)(downY - upY + 1);
 		// Generate enemies and add to spawn queue
 		for (int i = 0; i < easyCount; ++i)
 		{
-
+			float spawnY = upY + rand() % (int)(downY - upY + 1);
 			AddEnemyToSpawn(new BasicEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));  // Assuming Enemy subclasses
 		}
 		for (int i = 0; i < mediumCount; ++i)
 		{
+			float spawnY = upY + rand() % (int)(downY - upY + 1);
 			// AddEnemyToSpawn(new MediumEnemy(round));
 		}
 		for (int i = 0; i < hardCount; ++i)
 		{
+			float spawnY = upY + rand() % (int)(downY - upY + 1);
 			AddEnemyToSpawn(new TankEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));
 		}
 	}

@@ -5,6 +5,8 @@
 
 int main(int argc, char* argv[])
 {
+	srand(time(nullptr));
+
 	SDL_Log("[THE FINAL ALGORITHM] Launching...");
 	Game* game = new Game();
 
