@@ -86,9 +86,10 @@ void LeaderboardState::Render()
 		"LEADERBOARD",
 		mainColor,
 		centerX,
-		100,
+		GlobalSettings::GetScreenHeight() / 2.0f - 260,
 		true
 	);
+
 
 	// Display records
 	static auto scoreFont = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 20);
