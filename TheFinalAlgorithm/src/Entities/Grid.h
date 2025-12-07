@@ -23,10 +23,12 @@ private:
 	int* selectedTab;
 
 	int baseHealth = 100;
+	float* playerBits;
+
 
 public:
-	Grid(SDL_Renderer* renderer, float x, float y, int* sT)
-		: Entity(renderer, GlobalSettings::usesMainBg ? "bg1.png" : "bg2.png", x, y), selectedTab(sT)
+	Grid(SDL_Renderer* renderer, float x, float y, int* sT, float* pB)
+		: Entity(renderer, GlobalSettings::usesMainBg ? "bg1.png" : "bg2.png", x, y), selectedTab(sT), playerBits(pB)
 	{
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
@@ -48,6 +50,20 @@ public:
 				if (grid[i][j]) delete grid[i][j];
 			}
 		}
+	}
+
+	static float CalcPrice(int selected)
+	{
+		float towerCost = 0;
+		switch (selected)
+		{
+		case 0: towerCost = 8; break;
+		case 1: towerCost = 16; break;
+		case 2: towerCost = 32; break;
+		case 3: towerCost = 64; break;
+		}
+
+		return towerCost;
 	}
 
 	float GetCellSize() const { return cellSize; }
@@ -106,95 +122,92 @@ public:
 		{
 			int cx = -1;
 			int cy = -1;
-
 			PixelsToCoord(e.button.x, e.button.y, &cx, &cy);
-
 
 			// Check bounds
 			if (cx < 0 || cy < 0 || cx >= GRID_COLS || cy >= GRID_ROWS)
 				return;
 
-			if (IsBase(cy, cx))
-			{
-				SDL_Log("[DEBUG] BASE DETECTED");
-				return;
-			}
-
-			if (IsPathway(cy, cx) && e.button.button == SDL_BUTTON_LEFT)
-			{
-				if (*selectedTab == 3)
-				{
-					if (grid[cy][cx] != nullptr)
-					{
-						SDL_Log("Cell (%d, %d) already occupied", cx, cy);
-						return;
-					}
-
-					grid[cy][cx] = new BombTower(renderer,
-						x + cx * cellSize,
-						y + cy * cellSize,
-						cellSize,
-						cellSize);
-					SDL_Log("Placed BOMB tower at cell (%d, %d)", cx, cy);
-				}
-				else
-				{
-					SDL_Log("[DEBUG] PATHWAY DETECTED");
-				}
-				return;
-			}
-
-			if (e.button.button == SDL_BUTTON_LEFT)
-			{
-				// Place tower if cell is empty
-				if (grid[cy][cx] == nullptr)
-				{
-					if (*selectedTab == 0)
-					{
-						grid[cy][cx] = new BasicTower(renderer,
-							x + cx * cellSize,
-							y + cy * cellSize,
-							cellSize,
-							cellSize);
-						SDL_Log("Placed BASIC tower at cell (%d, %d)", cx, cy);
-					}
-					else if (*selectedTab == 1)
-					{
-						grid[cy][cx] = new AdvancedTower(renderer,
-							x + cx * cellSize,
-							y + cy * cellSize,
-							cellSize,
-							cellSize);
-						SDL_Log("Placed ADVANCED tower at cell (%d, %d)", cx, cy);
-					}
-					else if (*selectedTab == 2)
-					{
-						grid[cy][cx] = new SniperTower(renderer,
-							x + cx * cellSize,
-							y + cy * cellSize,
-							cellSize,
-							cellSize);
-						SDL_Log("Placed SNIPER tower at cell (%d, %d)", cx, cy);
-					}
-				}
-				else
-				{
-					SDL_Log("Cell (%d, %d) already occupied", cx, cy);
-				}
-			}
-			else if (e.button.button == SDL_BUTTON_RIGHT)
+			// Right-click: delete tower
+			if (e.button.button == SDL_BUTTON_RIGHT)
 			{
 				if (grid[cy][cx] != nullptr)
 				{
 					delete grid[cy][cx];
 					grid[cy][cx] = nullptr;
-
 					SDL_Log("Deleted tower at cell (%d, %d)", cx, cy);
 				}
 				else
 				{
 					SDL_Log("Cell (%d, %d) already empty", cx, cy);
 				}
+				return;
+			}
+
+			// Left-click: place tower
+			if (e.button.button == SDL_BUTTON_LEFT)
+			{
+				// Check if cell is occupied
+				if (grid[cy][cx] != nullptr)
+				{
+					SDL_Log("Cell (%d, %d) already occupied", cx, cy);
+					return;
+				}
+
+				// Check if base
+				if (IsBase(cy, cx))
+				{
+					SDL_Log("[DEBUG] BASE DETECTED");
+					return;
+				}
+
+				// Bomb tower can only go on pathway
+				if (*selectedTab == 3 && !IsPathway(cy, cx))
+				{
+					SDL_Log("Bomb Tower can only be placed on pathways");
+					return;
+				}
+				else if (*selectedTab != 3 && IsPathway(cy, cx))
+				{
+					SDL_Log("Cannot place on pathway");
+					return;
+				}
+
+				// Determine tower cost
+				float towerCost = CalcPrice(*selectedTab);
+
+				// Check if player has enough bits
+				if (*playerBits < towerCost)
+				{
+					SDL_Log("Not enough bits to place this tower!");
+					return;
+				}
+
+				// Deduct bits
+				*playerBits -= towerCost;
+
+				// Place the tower
+				switch (*selectedTab)
+				{
+				case 0:
+					grid[cy][cx] = new BasicTower(renderer, x + cx * cellSize, y + cy * cellSize, cellSize, cellSize);
+					SDL_Log("Placed BASIC tower at cell (%d, %d)", cx, cy);
+					break;
+				case 1:
+					grid[cy][cx] = new AdvancedTower(renderer, x + cx * cellSize, y + cy * cellSize, cellSize, cellSize);
+					SDL_Log("Placed ADVANCED tower at cell (%d, %d)", cx, cy);
+					break;
+				case 2:
+					grid[cy][cx] = new SniperTower(renderer, x + cx * cellSize, y + cy * cellSize, cellSize, cellSize);
+					SDL_Log("Placed SNIPER tower at cell (%d, %d)", cx, cy);
+					break;
+				case 3:
+					grid[cy][cx] = new BombTower(renderer, x + cx * cellSize, y + cy * cellSize, cellSize, cellSize);
+					SDL_Log("Placed BOMB tower at cell (%d, %d)", cx, cy);
+					break;
+				}
+
+				return;
 			}
 		}
 		else if (e.type == SDL_EVENT_MOUSE_MOTION)
@@ -202,6 +215,7 @@ public:
 			PixelsToCoord(e.button.x, e.button.y, &ghostCx, &ghostCy);
 		}
 
+		// Pass input to towers
 		for (int i = 0; i < GRID_ROWS; i++)
 		{
 			for (int j = 0; j < GRID_COLS; j++)

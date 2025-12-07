@@ -4,6 +4,7 @@
 #include "../Globals.h"
 #include "../Managers/UIManager.h"
 #include "../Managers/AssetsManager.h"
+#include "Grid.h"
 #include "Entity.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_ttf.h>
@@ -13,7 +14,7 @@ class TowerSelectionTab : public Entity
 private:
 	int* selectedTab;
 	float tabSize = 64.0;
-	int tabCount = 5;
+	int tabCount = 4;
 	float spacing = 2.0;
 
 public:
@@ -60,17 +61,19 @@ public:
 
 	void Render() override
 	{
-		static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 15);
-		// Draw each tab
+		static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 13);
+		static auto font2 = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 16);
+		const std::vector<std::string> tabNames = { "BSC", "ADV", "SNP", "BMB" };
+
 		for (int i = 0; i < tabCount; i++)
 		{
 			float tx = x + i * (tabSize + spacing);
 			float ty = y;
 
 			if (*selectedTab == i)
-				SDL_SetRenderDrawColor(renderer, 200, 100, 100, 255); // selected
+				SDL_SetRenderDrawColor(renderer, 200, 100, 100, 255);
 			else
-				SDL_SetRenderDrawColor(renderer, 160, 160, 160, 255); // normal
+				SDL_SetRenderDrawColor(renderer, 160, 160, 160, 255);
 
 			SDL_FRect rect = { tx, ty, tabSize, tabSize };
 			SDL_RenderFillRect(renderer, &rect);
@@ -79,7 +82,20 @@ public:
 			SDL_RenderRect(renderer, &rect);
 
 			SDL_Color c = { 255, 255, 255, 255 };
-			UIManager::DrawText(renderer, font, std::to_string(i + 1).c_str(), c, tx + tabSize - 20, ty + tabSize - 20);
+
+			UIManager::DrawText(renderer, font, std::to_string(i + 1).c_str(), c, tx + tabSize - 15, ty + tabSize - 15);
+
+			const std::string& name = tabNames[i];
+
+			int textWidth = name.length() * 16;
+			int textHeight = 16;
+
+			float textX = tx + (tabSize - textWidth) / 2;
+			float textY = ty + (tabSize - textHeight) / 2;
+			UIManager::DrawText(renderer, font2, name.c_str(), c, textX, textY);
+
+			float cost = Grid::CalcPrice(i);
+			UIManager::DrawText(renderer, font, (std::to_string((int)cost) + "B").c_str(), c, tx + 5, ty + 5);
 		}
 	}
 };

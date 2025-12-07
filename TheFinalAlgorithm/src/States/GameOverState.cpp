@@ -122,7 +122,7 @@ void GameOverState::Render()
 	SDL_SetRenderDrawColor(this->game->GetRenderer(), yellow.r, yellow.g, yellow.b, yellow.a);
 	SDL_RenderLine(this->game->GetRenderer(),
 		centerX - 60 + (nameIndex * 40), centerY + 35,
-		centerX - 28 + (nameIndex * 40), centerY + 35
+		centerX - 26 + (nameIndex * 40), centerY + 35
 	);
 
 	UIManager::DrawText(

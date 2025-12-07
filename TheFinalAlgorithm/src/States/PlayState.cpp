@@ -17,7 +17,7 @@ PlayState* PlayState::instance = nullptr;
 
 PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
 {
-	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab);
+	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab, &bits);
 	gridEntity->Centralize();
 
 	tst = new TowerSelectionTab(&selectedTab, this->game->GetRenderer());
@@ -167,7 +167,7 @@ void PlayState::CheckBulletCollisions()
 				{
 
 					SDL_Log("[DEBUG] Bullet hit enemy -> Damage reduced");
-					bits += 8;
+					bits += bullet->damage / 10;
 					enemy->TakeDamage(bullet->damage);
 					bullet->SetActive(false);
 				}
