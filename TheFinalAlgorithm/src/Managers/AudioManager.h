@@ -17,6 +17,7 @@ public:
 
 	// Music controls
 	static void PlayMusic(bool loop);
+	static bool IsMusicPlaying();
 	static void PauseMusic();
 	static void ResumeMusic();
 	static void StopMusic();

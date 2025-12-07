@@ -82,6 +82,11 @@ void AudioManager::PlayMusic(bool loop)
 	SDL_DestroyProperties(props);
 }
 
+bool AudioManager::IsMusicPlaying()
+{
+	return MIX_TrackPlaying(musicTrack);
+}
+
 void AudioManager::PauseMusic()
 {
 	if (MIX_TrackPlaying(musicTrack))

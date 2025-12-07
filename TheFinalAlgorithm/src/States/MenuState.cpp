@@ -13,8 +13,11 @@
 
 MenuState::MenuState(Game* g) : State(g)
 {
-	AudioManager::LoadMusic("Start.mp3");
-	AudioManager::PlayMusic(-1);
+	if (!AudioManager::IsMusicPlaying())
+	{
+		AudioManager::LoadMusic("Start.mp3");
+		AudioManager::PlayMusic(-1);
+	}
 }
 
 void MenuState::HandleInput(SDL_Event& e)
@@ -25,11 +28,13 @@ void MenuState::HandleInput(SDL_Event& e)
 		switch (e.key.scancode)
 		{
 		case SDL_SCANCODE_UP:
+			AudioManager::PlaySFX("menu-click.wav");
 			SDL_Log("Up arrow pressed!\n");
 			selected = (selected - 1 + opts.size()) % opts.size();
 			break;
 
 		case SDL_SCANCODE_DOWN:
+			AudioManager::PlaySFX("menu-click.wav");
 			SDL_Log("Down arrow pressed!\n");
 			selected = (selected + 1) % opts.size();
 			break;

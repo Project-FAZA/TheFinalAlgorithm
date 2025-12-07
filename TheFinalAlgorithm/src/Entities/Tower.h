@@ -3,6 +3,7 @@
 #include <iostream>
 #include "Entity.h"
 #include "Bullet.h"
+#include "../Managers/AudioManager.h"
 #include <iostream>
 #include "../Cooldown/Cooldown.h"
 
@@ -40,6 +41,7 @@ public:
 
 		if (TryFindTarget())
 		{
+			AudioManager::PlaySFX("shoot.mp3");
 			Attack();
 			cooldown.Activate();
 		}
