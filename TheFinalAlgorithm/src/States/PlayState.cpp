@@ -11,6 +11,7 @@
 #include "../Globals.h"
 #include "../Entities/Tower.h"
 #include "../Managers/EffectsManager.h"
+#include "../Managers/AudioManager.h"
 
 PlayState* PlayState::instance = nullptr;
 
@@ -27,6 +28,9 @@ PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
 	enemyWave->GenerateEnemies();
 
 	instance = this;
+
+	AudioManager::LoadMusic("Start.mp3");
+	AudioManager::PlayMusic(-1);
 }
 
 PlayState::~PlayState()
