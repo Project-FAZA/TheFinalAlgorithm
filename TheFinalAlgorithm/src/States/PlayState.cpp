@@ -29,7 +29,7 @@ PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
 
 	instance = this;
 
-	AudioManager::LoadMusic("Start.mp3");
+	AudioManager::LoadMusic("Battle.mp3");
 	AudioManager::PlayMusic(-1);
 }
 

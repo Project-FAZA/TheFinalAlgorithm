@@ -20,7 +20,7 @@ private:
 	float startY = (GlobalSettings::GetScreenHeight() / 2) - (totalHeight / 2) + 100;
 
 public:
-	MenuState(Game* g) : State(g) {}
+	MenuState(Game* g);
 
 	void HandleInput(SDL_Event& e) override;
 	void Update() override;

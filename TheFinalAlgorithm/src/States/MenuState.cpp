@@ -9,6 +9,13 @@
 #include <SDL3/SDL_ttf.h>
 #include "../Managers/UIManager.h"
 #include "../Managers/AssetsManager.h"
+#include "../Managers/AudioManager.h"
+
+MenuState::MenuState(Game* g) : State(g)
+{
+	AudioManager::LoadMusic("Start.mp3");
+	AudioManager::PlayMusic(-1);
+}
 
 void MenuState::HandleInput(SDL_Event& e)
 {
