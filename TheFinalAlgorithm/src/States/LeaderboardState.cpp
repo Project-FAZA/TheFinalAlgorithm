@@ -7,6 +7,8 @@
 #include <sstream>
 #include <iomanip>
 #include "../Leaderboard/Leaderboard.h"
+#include "../Managers/AudioManager.h"
+#include "MenuState.h"
 
 LeaderboardState::LeaderboardState(Game* g) : State(g)
 {
@@ -37,6 +39,11 @@ void LeaderboardState::HandleInput(SDL_Event& e)
 		{
 			if (scrollIndex > 0)
 				scrollIndex--;
+		}
+		else if (e.key.key == SDLK_RETURN)
+		{
+			AudioManager::StopMusic();
+			this->game->ChangeState(new MenuState(this->game));
 		}
 	}
 }

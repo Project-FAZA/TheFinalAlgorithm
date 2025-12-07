@@ -29,7 +29,7 @@ public:
 
 	void TakeDamage(int amount) override
 	{
-		Enemy::TakeDamage(amount / 2);
+		Enemy::TakeDamage(amount / 10); // only takes 10% of damage
 	}
 
 	virtual void Attack() override
@@ -38,4 +38,5 @@ public:
 	}
 
 	EnemyType GetType() const override { return EnemyType::TANK; }
+	int GetPriority() const override { return 10; }
 };

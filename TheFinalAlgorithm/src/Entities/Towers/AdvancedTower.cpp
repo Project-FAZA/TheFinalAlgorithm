@@ -2,7 +2,7 @@
 #include "../../States/PlayState.h"
 
 AdvancedTower::AdvancedTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h, 3, "advanced1.png")
+	: Tower(renderer, x, y, w, h, 5, "advanced1.png")
 {
 }
 
@@ -39,5 +39,5 @@ bool AdvancedTower::TryFindTarget()
 
 void AdvancedTower::Attack()
 {
-	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 600);
+	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 600, 30);
 }

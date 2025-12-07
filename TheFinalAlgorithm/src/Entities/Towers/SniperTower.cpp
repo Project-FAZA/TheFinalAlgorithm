@@ -5,7 +5,7 @@
 #include "../../States/PlayState.h"
 
 SniperTower::SniperTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h, 3, "sniper1.png")
+	: Tower(renderer, x, y, w, h, 7, "sniper1.png")
 {
 }
 
@@ -35,7 +35,7 @@ void SniperTower::Render()
 
 void SniperTower::Attack()
 {
-	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 500, 50);
+	new Bullet(renderer, x + width / 2, y + height / 2, tx, ty, 1000, 50);
 }
 
 TowerType SniperTower::GetType() const { return TowerType::SNIPER; }

@@ -24,6 +24,8 @@ private:
 	EnemyWave* enemyWave;
 
 	Cooldown spawnCooldown;
+	Cooldown deadCooldown;
+	bool deadMode = false;
 
 	float bits = 64; // coins
 public:

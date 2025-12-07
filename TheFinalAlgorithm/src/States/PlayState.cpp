@@ -12,10 +12,12 @@
 #include "../Entities/Tower.h"
 #include "../Managers/EffectsManager.h"
 #include "../Managers/AudioManager.h"
+#include <iomanip>
+#include "sstream"
 
 PlayState* PlayState::instance = nullptr;
 
-PlayState::PlayState(Game* g) : State(g), spawnCooldown(3)
+PlayState::PlayState(Game* g) : State(g), spawnCooldown(3), deadCooldown(3)
 {
 	gridEntity = new Grid(this->game->GetRenderer(), 100, 100, &selectedTab, &bits);
 	gridEntity->Centralize();
@@ -51,6 +53,23 @@ void PlayState::HandleInput(SDL_Event& e)
 
 void PlayState::Update()
 {
+	// Dead mode
+	if (gridEntity->Dead())
+	{
+		deadCooldown.Update(this->game->deltaTime);
+		if (!deadMode)
+		{
+			deadMode = true;
+			deadCooldown.Activate();
+			return;
+		}
+		else if (!deadCooldown.Pending())
+		{
+			this->game->ChangeState(new GameOverState(this->game, this->enemyWave->GetRound() - 1));
+		}
+	}
+	// Dead mode end
+
 	EffectsManager::UpdateAll();
 
 	gridEntity->Update();
@@ -62,7 +81,14 @@ void PlayState::Update()
 		spawnCooldown.Activate();
 	}
 
-	if (enemyWave->Empty()) enemyWave->NextRound();
+	if (enemyWave->Empty())
+	{
+		enemyWave->NextRound();
+
+		double newCooldown = spawnCooldown.GetMaxCooldown() * 0.9; // 10% faster
+		if (newCooldown < 0.2) newCooldown = 0.2; // minimum limit
+		spawnCooldown.SetMaxCooldown(newCooldown);
+	}
 
 	enemyWave->UpdateAll();
 	// Update all bullets and remove destroyed ones
@@ -73,22 +99,55 @@ void PlayState::Update()
 
 	tst->Update();
 
-	if (gridEntity->Dead()) this->game->ChangeState(new GameOverState(this->game, this->enemyWave->GetRound() - 1));
 }
 
 void PlayState::Render()
 {
-
+	// Render the game world
 	gridEntity->Render();
-
 	enemyWave->RenderAll();
-
-	// Render all active bullets
 	RenderAllBullets();
-
 	tst->Render();
-
 	EffectsManager::RenderAll();
+
+	static auto font = AssetsManager::LoadFont("PressStart2P-Regular.ttf", 30);
+	SDL_Color white = { 255, 255, 255, 255 };
+
+	std::stringstream ss;
+	ss << std::fixed << std::setprecision(2) << bits;  // 2 decimal places
+	std::string bitsStr = ss.str() + "B";
+
+	UIManager::DrawText(
+		this->game->GetRenderer(),
+		font,
+		bitsStr.c_str(),
+		white,
+		GlobalSettings::GetScreenWidth() - 150,
+		50,
+		true
+	);
+
+	UIManager::DrawText(this->game->GetRenderer(), font, ("Round: " + std::to_string(enemyWave->GetRound())).c_str(), white, GlobalSettings::GetScreenWidth() / 2, 50, true);
+
+	// Base health on left side
+	int baseHealth = gridEntity->GetHealth();
+	SDL_Color healthColor = white;
+
+	// Optional: Change color based on health
+	if (baseHealth < 30)
+		healthColor = { 255, 50, 50, 255 }; // Red when low
+	else if (baseHealth < 70)
+		healthColor = { 255, 255, 50, 255 }; // Yellow when medium
+
+	UIManager::DrawText(
+		this->game->GetRenderer(),
+		font,
+		("Base: " + std::to_string(baseHealth)).c_str(),
+		healthColor,
+		200,
+		50,
+		true
+	);
 }
 
 void PlayState::AddBullet(Bullet* b)

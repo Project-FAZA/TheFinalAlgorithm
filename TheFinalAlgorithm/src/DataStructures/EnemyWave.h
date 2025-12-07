@@ -7,6 +7,7 @@
 #include "../Entities/Enemy.h"
 #include "../Entities/Enemies/BasicEnemy.h"
 #include "../Entities/Enemies/TankEnemy.h"
+#include "../Entities/Enemies/FastEnemy.h"
 #include "../Entities//Grid.h"
 #include "EnemyQueue.h"
 
@@ -247,7 +248,7 @@ public:
 		for (int i = 0; i < mediumCount; ++i)
 		{
 			float spawnY = upY + rand() % (int)(downY - upY + 1);
-			// AddEnemyToSpawn(new MediumEnemy(round));
+			AddEnemyToSpawn(new FastEnemy(renderer, gridEntity->GetX() - 50, spawnY, 50, 50));
 		}
 		for (int i = 0; i < hardCount; ++i)
 		{

@@ -45,20 +45,19 @@ bool BasicTower::TryFindTarget()
 	auto& enemies = PlayState::instance->GetAllEnemies();
 
 	if (enemies.empty())
-	{
 		return false;
-	}
 
-	float minDist = std::numeric_limits<float>::max();
+	float minDistSq = std::numeric_limits<float>::max();
 	Enemy* closestEnemy = nullptr;
 
 	float towerCenterX = x + (width / 2.0f);
 	float towerCenterY = y + (height / 2.0f);
 
+	float range = 300.0f; // Tower's range
+
 	for (int i = 0; i < enemies.size(); i++)
 	{
 		Enemy* enemy = enemies[i];
-
 		if (!enemy || !enemy->IsActive()) continue;
 
 		float enemyCenterX = enemy->GetX() + (enemy->GetWidth() / 2.0f);
@@ -66,17 +65,17 @@ bool BasicTower::TryFindTarget()
 
 		float dx = enemyCenterX - towerCenterX;
 		float dy = enemyCenterY - towerCenterY;
-		float dist = std::sqrt(dx * dx + dy * dy);
+		float distSq = dx * dx + dy * dy;  // use squared distance
 
-		if (dist < minDist)
+		if (distSq < minDistSq)
 		{
-			minDist = dist;
+			minDistSq = distSq;
 			closestEnemy = enemy;
 		}
 	}
 
-	// If we found a valid target
-	if (closestEnemy)
+	// Check if closest enemy is within range (squared comparison)
+	if (closestEnemy && minDistSq <= range * range)
 	{
 		tx = closestEnemy->GetX() + (closestEnemy->GetWidth() / 2.0f);
 		ty = closestEnemy->GetY() + (closestEnemy->GetHeight() / 2.0f);

@@ -35,4 +35,5 @@ public:
 	}
 
 	EnemyType GetType() const override { return EnemyType::BASIC; }
+	int GetPriority() const override { return 1; }
 };

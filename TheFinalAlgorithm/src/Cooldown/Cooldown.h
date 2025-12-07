@@ -29,5 +29,19 @@ public:
 		}
 	}
 
+	void SetMaxCooldown(double newMax)
+	{
+		double oldMax = maxCooldown;   // save old value
+		maxCooldown = newMax;
+
+		if (active && oldMax > 0)
+		{
+			double progress = currentCooldown / oldMax; // use old max
+			currentCooldown = newMax * progress;
+		}
+	}
+
+	double GetMaxCooldown() const { return maxCooldown; }
+
 	bool Pending() const { return active; }
 };

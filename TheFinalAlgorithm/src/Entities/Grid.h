@@ -115,6 +115,7 @@ public:
 
 	void ReduceHealth(int d) { baseHealth -= d; }
 	bool Dead() const { return baseHealth <= 0; }
+	int GetHealth() const { return baseHealth; }
 
 	void HandleInput(SDL_Event& e) override
 	{
