@@ -32,7 +32,7 @@ PlayState::PlayState(Game* g) : State(g), spawnCooldown(3), deadCooldown(3)
 	instance = this;
 
 	AudioManager::LoadMusic("Battle.mp3");
-	AudioManager::PlayMusic(-1);
+	AudioManager::PlayMusic(true);
 }
 
 PlayState::~PlayState()
@@ -61,12 +61,16 @@ void PlayState::Update()
 		{
 			deadMode = true;
 			deadCooldown.Activate();
+			AudioManager::StopMusic();
+			AudioManager::PlaySFX("GameOver.mp3");
 			return;
 		}
 		else if (!deadCooldown.Pending())
 		{
 			this->game->ChangeState(new GameOverState(this->game, this->enemyWave->GetRound() - 1));
+			return;
 		}
+		return;
 	}
 	// Dead mode end
 

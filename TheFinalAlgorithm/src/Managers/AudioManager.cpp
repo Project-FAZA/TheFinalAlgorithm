@@ -68,6 +68,7 @@ bool AudioManager::LoadSFX(const std::string& name)
 
 void AudioManager::PlayMusic(bool loop)
 {
+	SDL_Log("Ran!");
 	if (MIX_TrackPlaying(musicTrack))
 		return;
 

@@ -16,7 +16,7 @@ MenuState::MenuState(Game* g) : State(g)
 	if (!AudioManager::IsMusicPlaying())
 	{
 		AudioManager::LoadMusic("Start.mp3");
-		AudioManager::PlayMusic(-1);
+		AudioManager::PlayMusic(true);
 	}
 }
 
