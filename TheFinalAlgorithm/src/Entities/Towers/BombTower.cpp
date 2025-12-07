@@ -2,7 +2,7 @@
 #include "../../States/PlayState.h"
 
 BombTower::BombTower(SDL_Renderer* renderer, float x, float y, float w, float h)
-	: Tower(renderer, x, y, w, h, 3)
+	: Tower(renderer, x, y, w, h, 3, "bomb.png")
 {
 }
 

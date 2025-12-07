@@ -12,7 +12,7 @@ private:
 
 public:
 	FastEnemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0)
-		: Enemy(renderer, x, y, w, h, 1.8f, 120.0f, "e1.png", 18),
+		: Enemy(renderer, x, y, w, h, 1.8f, 120.0f, "e2.png", 18),
 		zigzagTimer(0.0f)
 	{
 		health = 45;

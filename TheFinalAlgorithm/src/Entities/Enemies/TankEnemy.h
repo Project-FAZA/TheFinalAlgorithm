@@ -9,7 +9,7 @@ class TankEnemy : public Enemy
 {
 public:
 	TankEnemy(SDL_Renderer* renderer, float x, float y, float w = 0, float h = 0)
-		: Enemy(renderer, x, y, w, h, 8, 30, "e1.png", 20)
+		: Enemy(renderer, x, y, w, h, 8, 30, "e3.png", 20)
 	{
 	}
 
