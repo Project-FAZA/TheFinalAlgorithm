@@ -102,13 +102,20 @@ void AudioManager::StopMusic()
 void AudioManager::PlaySFX(const std::string& name)
 {
 	auto it = sfx.find(name);
+
+	// Lazy load if not found
 	if (it == sfx.end())
-		return;
+	{
+		if (!LoadSFX(name))
+			return;
+
+		it = sfx.find(name);
+		if (it == sfx.end())
+			return; // safety
+	}
 
 	MIX_SetTrackAudio(sfxTrack, it->second);
 	MIX_PlayTrack(sfxTrack, 0);
-
-	// Switch to: MIX_PlayAudio(MIX_Mixer *mixer, MIX_Audio *audio);
 }
 
 void AudioManager::Shutdown()
